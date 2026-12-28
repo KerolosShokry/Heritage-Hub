@@ -602,7 +602,7 @@
         } else {
             setView('login');
             if (res.status === 500) {
-                showFormError(loginStatus, res.data.error || 'Server auth is not configured yet. See ADMIN_SETUP.md.');
+                showFormError(loginStatus, res.data.error || 'Server auth is not configured yet. See README.md.');
             }
         }
     })();

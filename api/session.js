@@ -9,7 +9,7 @@ module.exports = async function handler(req, res) {
     }
     const session = verifySession(req);
     if (session.misconfigured) {
-        return sendJson(res, 500, { error: 'Admin authentication is not configured yet. See ADMIN_SETUP.md.' });
+        return sendJson(res, 500, { error: 'Admin authentication is not configured yet. See README.md.' });
     }
     if (!session.ok) {
         return sendJson(res, 401, { authenticated: false });
