@@ -1,4 +1,7 @@
-const { verifySession, sendJson } = require('./_lib/auth');
+const {
+    verifySession,
+    sendJson,
+} = require('./_lib/core');
 
 module.exports = async function handler(req, res) {
     if (req.method !== 'GET') {
