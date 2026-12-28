@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Hub - Admin Dashboard</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0d0c0b">
+    <script>(function(){try{var t=localStorage.getItem('hh-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/Pics/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/Pics/favicon-16x16.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+    <link rel="stylesheet" href="design-tokens.css">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="topbar">
+            <a href="index.html" class="logo-link">
+                <img src="./assets/Pics/logo.webp" alt="Heritage Hub logo" class="site-logo" width="34" height="34">
+                <span class="logo-text">Heritage Hub</span>
+            </a>
+
+            <nav class="top-nav" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="places.html">Places</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="page-section admin-shell">
+            <!-- Loading State -->
+            <div id="admin-loading" class="admin-loading" role="status" aria-live="polite">
+                Checking admin session&hellip;
+            </div>
+
+            <!-- Login Gate -->
+            <div id="admin-login-view" class="admin-login-wrap" hidden>
+                <div class="admin-login-panel">
+                    <span class="hero-label">Owner Access Only</span>
+                    <h1>Admin Sign In</h1>
+                    <p class="admin-login-desc">Sign in with your Heritage Hub administrator credentials to add or edit Museums and Open Air Sites.</p>
+
+                    <form id="login-form" novalidate>
+                        <div class="form-group">
+                            <label for="login-username">Username</label>
+                            <input type="text" id="login-username" name="username" autocomplete="username" required placeholder="Admin username">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <div class="password-field">
+                                <input type="password" id="login-password" name="password" autocomplete="current-password" required placeholder="Enter password">
+                                <button type="button" id="toggle-password" class="password-toggle" aria-label="Show password" aria-pressed="false">Show</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="login-submit" class="hero-btn hero-btn-primary login-btn">Sign In</button>
+                        <div id="login-status" class="admin-alert is-error" role="alert" hidden></div>
+                    </form>
+
+                    <p class="admin-setup-hint">First-time setup? See <code>ADMIN_SETUP.md</code> to configure your Vercel environment variables.</p>
+                </div>
+            </div>
+
+            <!-- Authenticated Dashboard -->
+            <div id="admin-dashboard-view" hidden>
+                <header class="admin-header">
+                    <div>
+                        <span class="hero-label">Content Manager &middot; <span id="admin-user-label"></span></span>
+                        <h1>Dashboard</h1>
+                    </div>
+                    <div class="admin-header-actions">
+                        <button type="button" id="btn-manage-categories" class="hero-btn">Categories</button>
+                        <button type="button" id="btn-add-place" class="hero-btn hero-btn-primary">+ Add Place</button>
+                        <button type="button" id="btn-logout" class="text-link">Sign out</button>
+                    </div>
+                </header>
+
+                <div id="admin-toast" class="admin-alert" role="status" aria-live="polite" hidden></div>
+
+                <!-- Metrics Row -->
+                <dl class="admin-stats" aria-label="Collection statistics">
+                    <div>
+                        <dt>Total Places</dt>
+                        <dd id="stat-total">0</dd>
+                    </div>
+                    <div>
+                        <dt>Museums</dt>
+                        <dd id="stat-museums">0</dd>
+                    </div>
+                    <div>
+                        <dt>Open Air Sites</dt>
+                        <dd id="stat-open-air">0</dd>
+                    </div>
+                    <div>
+                        <dt>Categories</dt>
+                        <dd id="stat-categories">0</dd>
+                    </div>
+                </dl>
+
+                <!-- Filter & Search Bar -->
+                <div class="admin-toolbar">
+                    <div id="admin-filter-bar" class="filter-bar" role="group" aria-label="Filter places by category"></div>
+                    <div class="admin-search">
+                        <label for="admin-search-input" class="sr-only">Search places</label>
+                        <input type="search" id="admin-search-input" placeholder="Search by title or city...">
+                    </div>
+                </div>
+
+                <!-- Places Ledger Table -->
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Place</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Location Label</th>
+                                <th scope="col">Adults (F / E)</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-places-tbody"></tbody>
+                    </table>
+                </div>
+
+                <p class="admin-footer-note">Changes commit straight to GitHub (<code>data/places.json</code>) and never pause or expire. Vercel publishes updates live in ~15–30 seconds.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Place Add / Edit Modal -->
+    <dialog id="place-modal" class="admin-modal" aria-labelledby="place-modal-title">
+        <div class="modal-head">
+            <h2 id="place-modal-title">Add Place</h2>
+            <button type="button" class="modal-close" data-close-modal="place-modal" aria-label="Close editor">&times;</button>
+        </div>
+
+        <form id="place-form" class="modal-body" novalidate>
+            <input type="hidden" id="place-mode" value="create">
+
+            <div class="admin-form-grid">
+                <div class="form-group">
+                    <label for="f-category">Category *</label>
+                    <select id="f-category" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="f-badge">City / Label Badge *</label>
+                    <input type="text" id="f-badge" required placeholder="e.g. Luxor · East Bank">
+                </div>
+            </div>
+
+            <div class="admin-form-grid">
+                <div class="form-group">
+                    <label for="f-title">Full Title *</label>
+                    <input type="text" id="f-title" required placeholder="e.g. Karnak Temple Complex">
+                </div>
+                <div class="form-group">
+                    <label for="f-short-title">Card Title (optional)</label>
+                    <input type="text" id="f-short-title" placeholder="Shorter display title for cards">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="f-id">URL Slug ID * (lowercase letters, numbers, hyphens)</label>
+                <input type="text" id="f-id" required placeholder="e.g. karnak-temple" pattern="[a-z0-9-]+">
+            </div>
+
+            <div class="form-group">
+                <label for="f-summary">Short Card Summary *</label>
+                <input type="text" id="f-summary" required maxlength="280" placeholder="One concise sentence shown on the Places gallery.">
+            </div>
+
+            <div class="form-group">
+                <label for="f-overview">Overview Paragraphs * (separate paragraphs with a blank line)</label>
+                <textarea id="f-overview" rows="5" required placeholder="Write the historical introduction here..."></textarea>
+            </div>
+
+            <fieldset class="admin-fieldset">
+                <legend>Admission Fees</legend>
+                <div class="admin-form-grid">
+                    <div class="form-group">
+                        <label for="f-af">Adults (Foreigners)</label>
+                        <input type="text" id="f-af" placeholder="e.g. 600 EGP">
+                    </div>
+                    <div class="form-group">
+                        <label for="f-ae">Adults (Egyptians)</label>
+                        <input type="text" id="f-ae" placeholder="e.g. 40 EGP">
+                    </div>
+                    <div class="form-group">
+                        <label for="f-sf">Students (Foreigners)</label>
+                        <input type="text" id="f-sf" placeholder="e.g. 300 EGP">
+                    </div>
+                    <div class="form-group">
+                        <label for="f-se">Students (Egyptians)</label>
+                        <input type="text" id="f-se" placeholder="e.g. 20 EGP">
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="admin-fieldset">
+                <legend>Opening Hours</legend>
+                <div id="hours-rows" class="hours-rows"></div>
+                <button type="button" id="btn-add-hour" class="hero-btn btn-small">+ Add Hours Row</button>
+            </fieldset>
+
+            <div class="admin-form-grid">
+                <div class="form-group">
+                    <label for="f-lat">Latitude *</label>
+                    <input type="number" id="f-lat" step="any" required placeholder="e.g. 25.7188">
+                </div>
+                <div class="form-group">
+                    <label for="f-lng">Longitude *</label>
+                    <input type="number" id="f-lng" step="any" required placeholder="e.g. 32.6573">
+                </div>
+            </div>
+
+            <div class="admin-form-grid">
+                <div class="form-group">
+                    <label for="f-booking-url">Official Booking URL (optional)</label>
+                    <input type="url" id="f-booking-url" placeholder="https://egymonuments.com/...">
+                </div>
+                <div class="form-group">
+                    <label for="f-booking-title">Booking Button Text</label>
+                    <input type="text" id="f-booking-title" placeholder="e.g. Book Karnak Tickets">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="f-booking-sub">Booking Note / Subtitle</label>
+                <input type="text" id="f-booking-sub" placeholder="Official Egypt Monuments booking">
+            </div>
+
+            <fieldset class="admin-fieldset">
+                <legend>Cover Image *</legend>
+                <div class="image-upload-row">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="f-image">Image URL or Path</label>
+                        <input type="text" id="f-image" required placeholder="./assets/Pics/example.webp or https://...">
+                    </div>
+                    <div class="upload-btn-wrap">
+                        <label for="f-image-file" class="hero-btn btn-small upload-label">Upload Image</label>
+                        <input type="file" id="f-image-file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+                    </div>
+                </div>
+                <p id="upload-status" class="upload-note">PNG, JPEG, or WebP up to 2.5 MB — uploads straight to <code>assets/Pics/</code>.</p>
+                <div id="image-preview-wrap" class="image-preview-wrap" hidden>
+                    <img id="image-preview" alt="Selected place preview">
+                </div>
+            </fieldset>
+
+            <div id="place-form-error" class="admin-alert is-error" role="alert" hidden></div>
+
+            <div class="modal-actions">
+                <button type="button" class="hero-btn" data-close-modal="place-modal">Cancel</button>
+                <button type="submit" id="place-save-btn" class="hero-btn hero-btn-primary">Save to GitHub</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Categories Modal -->
+    <dialog id="categories-modal" class="admin-modal admin-modal--sm" aria-labelledby="cat-modal-title">
+        <div class="modal-head">
+            <h2 id="cat-modal-title">Manage Categories</h2>
+            <button type="button" class="modal-close" data-close-modal="categories-modal" aria-label="Close categories">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <ul id="categories-list" class="cat-list"></ul>
+
+            <form id="category-form" class="cat-add-form" novalidate>
+                <div class="admin-form-grid">
+                    <div class="form-group">
+                        <label for="c-label">New Category Name</label>
+                        <input type="text" id="c-label" required placeholder="e.g. Royal Palaces">
+                    </div>
+                    <div class="form-group">
+                        <label for="c-id">Category ID</label>
+                        <input type="text" id="c-id" required placeholder="e.g. royal-palaces" pattern="[a-z0-9-]+">
+                    </div>
+                </div>
+                <div id="category-form-error" class="admin-alert is-error" role="alert" hidden></div>
+                <button type="submit" id="category-save-btn" class="hero-btn hero-btn-primary">+ Add Category</button>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Confirm Delete Modal -->
+    <dialog id="delete-modal" class="admin-modal admin-modal--sm" aria-labelledby="del-modal-title">
+        <div class="modal-head">
+            <h2 id="del-modal-title">Delete Place?</h2>
+            <button type="button" class="modal-close" data-close-modal="delete-modal" aria-label="Close confirmation">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p id="delete-modal-text">This will remove the place from <code>data/places.json</code> on GitHub.</p>
+            <div class="modal-actions">
+                <button type="button" class="hero-btn" data-close-modal="delete-modal">Cancel</button>
+                <button type="button" id="confirm-delete-btn" class="hero-btn btn-danger">Delete Place</button>
+            </div>
+        </div>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span class="footer-brand">Heritage Hub</span>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="index.html">Home</a>
+                <a href="places.html">Places</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <p>&copy; 2026 Heritage Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

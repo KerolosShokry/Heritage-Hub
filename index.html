@@ -2,82 +2,171 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Heritage Hub - Egypt's Historical Sites</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Hub - Egypt's Historical Sites &amp; Museums</title>
+    <meta name="description" content="Explore Egypt's greatest museums and historical sites in one place with ticket prices, opening hours, maps, and official booking links.">
+    <meta name="google-site-verification" content="rDNeEkD5ZaG2XZMLp-SoA4PHsp2YwhqiQZa2y5IDuEU">
+    <link rel="canonical" href="https://www.heritage-hub-eg.site/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Heritage Hub - Egypt's Historical Sites &amp; Museums">
+    <meta property="og:description" content="Explore Egypt's timeless legacy with curated museum guides, opening hours, ticket prices, and official booking links.">
+    <meta property="og:url" content="https://www.heritage-hub-eg.site/">
+    <meta property="og:image" content="https://www.heritage-hub-eg.site/assets/Pics/pic07.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/Pics/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/Pics/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/Pics/apple-touch-icon.png">
+        <meta name="theme-color" content="#0d0c0b">
+    <script>(function(){try{var t=localStorage.getItem('hh-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+    <link rel="stylesheet" href="design-tokens.css">
     <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="header.css">
     <link rel="stylesheet" href="home.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/Pics/logo.ico">
-    <link rel="icon" type="image/png" sizes="16x16" href="./assets/Pics/logo.ico">
-    <link rel="apple-touch-icon" href="./assets/Pics/logo.ico">
-    <meta name="google-site-verification" content="rDNeEkD5ZaG2XZMLp-SoA4PHsp2YwhqiQZa2y5IDuEU" />
-    <meta name="description" content="Heritage Hub - Egypt's Historical Sites">
-    <meta name="keywords" content="Heritage Hub - Egypt heritage in one place" />
 </head>
 <body>
-    <video autoplay muted loop id="bg-video">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <video autoplay muted loop playsinline preload="metadata" id="bg-video" aria-hidden="true">
         <source src="./assets/Videos/vid01.mp4" type="video/mp4">
     </video>
-    <div class="page-overlay"></div>
+    <div class="page-overlay" aria-hidden="true"></div>
 
-<header id="home" class="site-header page-section active">
-    <div class="topbar">
-        <div class="logo">
+    <header class="site-header">
+        <div class="topbar">
             <a href="index.html" class="logo-link">
-                <img src="./assets/Pics/logo.ico" alt="Heritage Hub Logo" class="site-logo">
+                <img src="./assets/Pics/logo.webp" alt="Heritage Hub logo" class="site-logo" width="34" height="34">
                 <span class="logo-text">Heritage Hub</span>
             </a>
+
+            <nav class="top-nav" aria-label="Primary navigation">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="places.html">Places</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
         </div>
+    </header>
 
-        <nav class="top-nav">
-            <a href="index.html">Home</a>
-            <a href="places.html">Places</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </div>
-
-    <div class="hero-content hero-single">
-        <div class="hero-copy">
-            <br><br><br>
-            <span class="hero-label">Here and now</span>
-            <br>
-            <div class="hero-title-wrapper">
-                <h1 class="hero-title"><span>M</span>AJESTY</h1>
-                <h2 class="hero-title-overlay">majesty</h2>
-            </div>
-            <p class="hero-text">Explore Egypt’s timeless legacy through a modern experience built for curious travelers and heritage lovers.</p>
-            <br><br>
-            <a class="hero-btn" href="places.html">Explore</a>
-        </div>
-    </div>
-</header>
-
-    <main>
-        <section class="civilization-section active">
-            <div class="civilization-container">
-                <h2 class="section-title">The Greatness of Egyptian Civilization</h2>
-                <p class="section-subtitle">A Legacy That Spans Over 5,000 Years</p>
-                
-                <div class="civilization-content narrative-content">
-                    <div class="story-block">
-                        <p>From the first stones laid by the builders of the pyramids, Egypt began a story that stretches across millennia. This is a tale of Pharaohs whose temples and monuments still speak in silence, of hieroglyphs that turned stone into language, and of artisans who shaped beauty, science, and belief into a civilization that inspired the world. As the centuries flowed, Egypt embraced new chapters. The Coptic era transformed the land into a center of early Christianity, where monks in the desert and churches in Alexandria held fast to ancient knowledge even as they opened their doors to a new faith. Coptic art and scripture became the bridge between the old world of gods and the new world of saints. The Arab conquest brought another great chapter, and Islamic Egypt rose to become a hub of learning and architecture. Cairo glittered with mosques and palaces, while Al-Azhar became a beacon for scholars. Mathematics, medicine, astronomy and philosophy all found fertile ground along the Nile, blending Egyptian heritage with the wider Islamic world. In modern times, Egypt’s story became one of independence and ambition. The nation rose from Ottoman rule through revolution, building the Aswan High Dam, reclaiming the Suez Canal, and creating a new capital for the twenty-first century. Each era added its own voice, but all of them are part of the same great current that flows through the Nile. Every artifact, every monument, and every sacred text is part of one continuous narrative. Egypt’s heritage matters not just because it is ancient, but because it shows how one land carried its past forward, transformed its present, and still dreams of what comes next.</p>
+    <main id="main-content">
+        <section id="home" class="hero-section">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <span class="hero-meta-line">Cairo &middot; Giza &middot; Alexandria &middot; Luxor &middot; Sharm</span>
+                    <h1 class="hero-title"><span>M</span>ajesty</h1>
+                    <p class="hero-text">A practical field guide to twelve Egyptian museums—opening hours, current ticket rates, maps, and official booking links in one place.</p>
+                    <div class="hero-actions">
+                        <a class="hero-btn hero-btn-primary" href="places.html">Explore Museums &rarr;</a>
+                        <a class="text-link" href="#story">Read the story</a>
                     </div>
                 </div>
+
+                <aside class="hero-aside" aria-label="Collection summary">
+                    <strong>12</strong>
+                    Museums &amp; palaces catalogued across Egypt
+                </aside>
             </div>
         </section>
+
+        <div class="editorial-band">
+            <section class="featured-strip" aria-labelledby="selected-heading" data-reveal>
+                <div class="strip-head">
+                    <div>
+                        <span class="hero-label">Selected Collections</span>
+                        <h2 id="selected-heading">Start with three landmarks</h2>
+                    </div>
+                    <a class="text-link" href="places.html">View all 12 museums &rarr;</a>
+                </div>
+
+                <div class="strip-grid">
+                    <a class="strip-item strip-item--lead" href="gem.html">
+                        <div class="strip-media">
+                            <img src="./assets/Pics/pic07.webp" alt="Grand Egyptian Museum" width="1200" height="720" loading="lazy" decoding="async">
+                            <span class="strip-index">01 &middot; Giza</span>
+                        </div>
+                        <h3>The Grand Egyptian Museum</h3>
+                        <p>Over 100,000 artifacts opening onto the Giza plateau, including Tutankhamun’s complete collection.</p>
+                    </a>
+
+                    <a class="strip-item" href="nmec.html">
+                        <div class="strip-media">
+                            <img src="./assets/Pics/pic000.webp" alt="National Museum of Egyptian Civilization" width="1200" height="720" loading="lazy" decoding="async">
+                            <span class="strip-index">02 &middot; Cairo</span>
+                        </div>
+                        <h3>National Museum of Egyptian Civilization</h3>
+                        <p>Prehistoric tools to modern heritage, anchored by the Royal Mummies Hall in Fustat.</p>
+                    </a>
+
+                    <a class="strip-item" href="luxor.html">
+                        <div class="strip-media">
+                            <img src="./assets/Pics/pic06.webp" alt="The Luxor Museum" width="1195" height="717" loading="lazy" decoding="async">
+                            <span class="strip-index">03 &middot; Luxor</span>
+                        </div>
+                        <h3>The Luxor Museum</h3>
+                        <p>New Kingdom sculpture and reliefs displayed along the Nile Corniche in Luxor.</p>
+                    </a>
+                </div>
+            </section>
+
+            <section id="story" class="civilization-section" data-reveal>
+                <div class="civilization-container">
+                    <header class="essay-header">
+                        <span class="hero-label">01 &middot; Heritage</span>
+                        <h2 class="section-title">The Greatness of Egyptian Civilization</h2>
+                        <p class="section-subtitle">A continuous story shaped along the Nile across five millennia.</p>
+
+                        <dl class="essay-facts">
+                            <div>
+                                <dt>12</dt>
+                                <dd>Museums</dd>
+                            </div>
+                            <div>
+                                <dt>5</dt>
+                                <dd>Cities</dd>
+                            </div>
+                            <div>
+                                <dt>5k+</dt>
+                                <dd>Years</dd>
+                            </div>
+                        </dl>
+                    </header>
+
+                    <div class="story-block">
+                        <p>From the first stones laid by the builders of the pyramids, Egypt began a story that stretches across millennia. This is a tale of Pharaohs whose temples and monuments still speak in silence, of hieroglyphs that turned stone into language, and of artisans who shaped beauty, science, and belief into a civilization that inspired the world.</p>
+                        <p>As the centuries flowed, Egypt embraced new chapters. The Coptic era transformed the land into a center of early Christianity, where monks in the desert and churches in Alexandria held fast to ancient knowledge even as they opened their doors to a new faith. Coptic art and scripture became the bridge between the old world of gods and the new world of saints.</p>
+                        <p>The Arab conquest brought another great chapter, and Islamic Egypt rose to become a hub of learning and architecture. Cairo glittered with mosques and palaces, while Al-Azhar became a beacon for scholars. Mathematics, medicine, astronomy, and philosophy all found fertile ground along the Nile, blending Egyptian heritage with the wider Islamic world.</p>
+                        <p>In modern times, Egypt’s story became one of independence and ambition—from the Aswan High Dam and the Suez Canal to new museums and cultural landmarks for the twenty-first century. Every artifact, monument, and sacred text belongs to one continuous narrative that flows through the Nile.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 Heritage Hub. All rights reserved.</p>
+        <div class="footer-inner">
+            <span class="footer-brand">Heritage Hub</span>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="index.html">Home</a>
+                <a href="places.html">Places</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <p>&copy; 2026 Heritage Hub. All rights reserved.</p>
+        </div>
     </footer>
-    <script>
-        // التأكد إن المستخدم داخل من رابط Netlify القديم
-if (window.location.hostname.includes('netlify.app')) {
-    // استبدال دومين نتليفاي بدومين فيرسيل الجديد مع الحفاظ على اسم الصفحة (المسار)
-    const newLocation = window.location.href.replace('heritage-hub-eg.netlify.app', 'heritage-hub-eg.vercel.app');
-    window.location.replace(newLocation);
-}
-    </script>
+
     <script src="script.js"></script>
 </body>
 </html>

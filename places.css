@@ -1,299 +1,224 @@
-.site-header, 
-.topbar {
-    background: transparent !important;
-    background-color: transparent !important;
-    border: none !important;
-    border-bottom: none !important;
-    box-shadow: none !important;
-}
+@charset "UTF-8";
 
-.top-nav {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-}
+/* ==========================================================================
+   Heritage Hub - Places Directory
+   Open 3-Column Exhibition Gallery (no outer wrapper box, no card borders)
+   ========================================================================== */
 
-.places-hero {
+.places-header {
     display: grid;
-    gap: 36px;
-    padding: 40px;
-    background: rgba(0, 0, 0, 0.461);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 24px;
-    backdrop-filter: blur(10px);
-    max-width: 1180px;
-    margin: 0 auto;
-    margin-top: 50px;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: end;
+    gap: var(--space-8);
+    padding-bottom: var(--space-8);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-hairline);
 }
 
-.places-page .page-overlay {
-    background: rgba(0, 0, 0, 0.35);
-}
-
-#places.page-section {
-    background: rgba(12, 10, 10, 0.52);
-    border-color: rgba(255, 255, 255, 0.08);
-}
-
-.places-copy {
+.places-filter-bar {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    gap: 20px;
-    text-align: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-10);
 }
 
-.places-copy h1 {
-    font-family: 'StretchPro', serif;
-    font-size: 4rem;
-    line-height: 1.05;
-    margin: 0;
-    color: var(--text-light);
+.places-filter-bar[hidden] {
+    display: none;
 }
 
-.places-copy h1 .planolla-s {
-    font-family: 'Planolla', serif;
+.places-filter-bar .filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-hairline-strong);
+    background: var(--color-btn-ghost-bg);
+    -webkit-backdrop-filter: var(--glass-badge-filter);
+    backdrop-filter: var(--glass-badge-filter);
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out);
 }
 
-.places-copy h1 .transparent-text {
-    opacity: 0.35;
+.places-filter-bar .filter-pill:hover {
+    color: var(--color-text);
+    border-color: var(--color-text);
 }
 
-.places-copy p {
-    max-width: 900px;
-    color: #d6cfc5d3;
-    font-size: 1.29rem;
-    line-height: 1.8;
+.places-filter-bar .filter-pill[aria-pressed="true"] {
+    background: var(--color-btn-hover-bg);
+    border-color: var(--color-btn-hover-bg);
+    color: var(--color-btn-hover-text);
+    font-weight: 600;
 }
 
-.places-copy .hero-btn {
-    align-self: center;
-    margin-top: 16px;
+.places-filter-bar .filter-count {
+    font-size: 0.78rem;
+    opacity: 0.72;
+    font-variant-numeric: tabular-nums;
 }
 
+.places-empty {
+    grid-column: 1 / -1;
+    padding: var(--space-12) 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+}
+
+.places-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 5vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: 0.03em;
+    color: var(--color-text);
+    text-transform: uppercase;
+}
+
+.places-header p {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    max-width: 44ch;
+    justify-self: end;
+}
+
+/* Balanced 3×4 gallery grid for 12 museums */
 .places-featured {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.featured-card,
-.place-card {
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 22px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    min-height: 520px;
-    width: 100%;
-    max-width: 720px;
-    margin: 0 auto;
-    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
-}
-
-.featured-copy p, 
-.place-card > div p {
-    font-size: 1.30rem ;
-    line-height: 1.8 ;
-    color: #d6cfc5 ;
-    margin: 0 ;
-    display: block ;
-    -webkit-font-smoothing: antialiased;
-}
-
-.place-card > div {
-    gap: 20px !important; 
-    height: auto !important;
-}
-
-.featured-card:hover,
-.place-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(141, 110, 99, 0.8);
-    background: rgba(255, 255, 255, 0.06);
-}
-
-.featured-card img,
-.place-card-image {
-    width: 100%;
-    height: 260px;
-    object-fit: cover;
-    filter: brightness(0.75) saturate(0.85);
-    transition: transform 0.35s ease, filter 0.35s ease;
-}
-
-.featured-card:hover img,
-.place-card:hover .place-card-image {
-    transform: scale(1.03);
-    filter: saturate(1.15) brightness(1);
-}
-
-.featured-copy,
-.place-card > div {
-    padding: 22px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    text-align: center;
-    flex: 1;
-    gap: 16px;
-}
-
-.featured-copy span {
-    font-size: 1.15rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #d4d4d4;
-}
-
-.featured-copy h3,
-.place-card h3 {
-    font-size: 1.4rem;
-    letter-spacing: 0.10em;
-    color: var(--text-light);
-    margin: 0;
-}
-
-.places-grid {
-    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 32px;
-    max-width: 1180px;
-    margin-left: auto;
-    margin-right: auto;
+    gap: var(--space-10) var(--space-6);
 }
 
-.place-btn {
-    margin-top: auto;
-    align-self: center;
-    width: 180px;
-    height: 46px;
+.featured-card {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0;
-    font-size: 1rem;
-    background: rgba(255, 255, 255, 0.08);
-    color: #f4e9d9;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 30px;
-    text-decoration: none;
-    text-transform: uppercase;
-    transition: all 0.3s ease;
+    flex-direction: column;
+    height: 100%;
+    background: transparent;
+    border: none;
+    position: relative;
 }
 
-.place-btn:hover {
-    background: var(--light-brown);
-    color: var(--bg-dark);
-    transform: scale(1.05);
+.card-media {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-media-bg);
+    aspect-ratio: 4 / 3;
+    margin-bottom: var(--space-4);
 }
 
-.place-card-image {
+.featured-card-image {
     width: 100%;
-    height: 260px;
+    height: 100%;
     object-fit: cover;
     object-position: center;
     display: block;
-    filter: brightness(0.85) blur(0.5px) saturate(0.9);
+    transition: transform var(--duration-slow) var(--ease-out);
 }
 
-.place-card:hover .place-card-image {
-    transform: scale(1.03);
-    filter: saturate(1.15) brightness(1);
+.featured-card:hover .featured-card-image {
+    transform: scale(1.045);
 }
-.featured-copy h3, 
-.place-card h3 {
-    font-size: 1.05rem; 
-    letter-spacing: 0.03em; 
-    word-break: normal; 
-    overflow-wrap: anywhere; 
-    line-height: 1.2;
+
+/* Restraint iOS 26 Liquid Glass corner label directly over photo */
+.card-category {
+    position: absolute;
+    bottom: var(--space-3);
+    left: var(--space-3);
+    z-index: 1;
+    padding: 0.24rem 0.72rem;
+    border-radius: var(--radius-pill);
+    background: var(--glass-badge-bg);
+    -webkit-backdrop-filter: var(--glass-badge-filter);
+    backdrop-filter: var(--glass-badge-filter);
+    border: 1px solid var(--glass-badge-border);
+    font-family: var(--font-meta);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--glass-badge-text);
+    white-space: nowrap;
+}
+
+.featured-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: var(--space-2);
+    flex: 1;
+}
+
+.featured-copy h2 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.28;
+    color: var(--color-text);
     margin: 0;
 }
-.place-card-image {
-    width: 100%;
-    height: 200px; 
-    object-fit: cover; 
-    object-position: center; 
+
+.featured-copy p {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-3);
 }
 
-@media (max-width: 1200px) {
-    .places-featured {
-        grid-template-columns: repeat(3, minmax(240px, 1fr));
-    }
+.featured-copy .place-btn {
+    margin-top: auto;
+    padding: 0.5rem 1.25rem;
+    min-height: 44px;
+    font-size: var(--text-xs);
+    background: transparent;
+    border-color: var(--color-hairline-strong);
+    color: var(--color-text);
 }
 
-@media (max-width: 980px) {
-    .places-featured {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .places-copy h1 {
-        font-size: 3.2rem;
-    }
-
-    .places-copy p {
-        font-size: 1.15rem;
-    }
+.featured-copy .place-btn:hover {
+    background: var(--color-btn-hover-bg);
+    color: var(--color-btn-hover-text);
+    border-color: var(--color-btn-hover-bg);
 }
 
-@media (max-width: 760px) {
-    .places-hero {
-        padding: 24px 16px;
-        gap: 24px;
-        margin-top: 30px;
-    }
-    
+/* Responsive */
+@media (max-width: 1024px) {
     .places-featured {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-8) var(--space-5);
+    }
+
+    .places-header {
         grid-template-columns: 1fr;
+        gap: var(--space-4);
     }
 
-    .featured-card,
-    .place-card {
-        max-width: none;
-        min-height: auto;
-    }
-
-    .place-card-image {
-        max-height: 320px;
-        height: auto;
-    }
-
-    .place-btn {
-        width: 100%;
-    }
-
-    .places-copy h1 {
-        font-size: 2.6rem;
+    .places-header p {
+        justify-self: start;
     }
 }
 
 @media (max-width: 620px) {
-    .places-copy h1 {
-        font-size: 2.4rem;
+    .places-featured {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
     }
 
-    .places-copy p {
-        font-size: 1.1rem;
-        max-width: 100%;
+    .places-header {
+        margin-bottom: var(--space-8);
+        padding-bottom: var(--space-6);
     }
-
-    .featured-copy span {
-        font-size: 0.95rem;
-    }
-}
-
-html, body {
-    max-width: 100%;
-    overflow-x: hidden;
-    margin: 0;
-    padding: 0;
-}
-
-* {
-    box-sizing: border-box;
 }

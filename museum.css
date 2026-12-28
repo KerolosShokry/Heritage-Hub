@@ -1,320 +1,320 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   Heritage Hub - Museum Detail Page
+   Open full-bleed photographic banner + Asymmetric 2-column magazine layout
+   Single Liquid Glass sticky quick-facts & booking sidebar
+   ========================================================================== */
+
+.museum-page .page-section {
+    max-width: var(--container-max);
+    padding-top: calc(var(--space-24) + var(--space-2));
+}
+
+.museum-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-6);
+}
+
 .back-btn {
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--text-light);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    padding: 12px 24px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 999px;
-    margin-bottom: 32px;
-    display: inline-block;
-    transition: all 0.3s ease;
+    padding: 0.45rem 1.15rem;
+    font-size: var(--text-xs);
 }
 
-.back-btn:hover {
-    background: var(--light-brown);
-    color: var(--bg-dark);
-    transform: translateY(-2px);
-}
-
-.museum-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    margin-top: 32px;
-    width: 100%;
-}
-.museum-card.location-card {
-    grid-column: auto;
-}
-
-.museum-card.location-card iframe {
-    height: 300px;
-}
-
-.museum-card {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 16px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
-    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.museum-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(141, 110, 99, 0.8);
-    background: rgba(255, 255, 255, 0.06);
-}
-
-.museum-card h3 {
-    font-size: 1.4rem;
-    color: #ffffff;
-    margin: 0 0 16px 0;
-    font-family: 'StretchPro', serif;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    font-weight: bold;
-}
-
-.museum-card p {
-    color: #f4eae1;
-    line-height: 1.75;
-    margin-bottom: 0;
-    font-size: 1.2rem;
-    font-weight: 500;
-    letter-spacing: 0.3px;
-}
-
-.museum-card ul {
-    color: #f4eae1;
-    line-height: 1.75;
-    margin-bottom: 0;
-    font-size: 1.2rem;
-    font-weight: 500;
-    padding-left: 24px;
-}
-
-.museum-card ul li {
-    margin-bottom: 8px;
-}
-
-.museum-card a {
-    color: var(--light-brown);
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.museum-card a:hover {
-    text-decoration: underline;
-}
-
-.image-button {
-    display: block;
+/* Full-bleed Museum Plate Hero */
+.museum-cover {
     position: relative;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    min-height: 260px;
+    max-height: 460px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    border-radius: 20px;
-    min-height: 200px;
+    background-color: var(--color-media-bg);
     background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
-    margin-top: 20px;
-    color: #fff;
-    text-decoration: none;
-    width: 100%;
+    margin-bottom: var(--space-10);
 }
 
-.image-button::before {
+.museum-cover::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.75) 100%);
-    mix-blend-mode: multiply;
+    background: linear-gradient(
+        180deg,
+        rgba(9, 8, 7, 0.08) 0%,
+        rgba(9, 8, 7, 0.42) 60%,
+        rgba(13, 12, 11, 0.88) 100%
+    );
 }
 
-.image-button span {
-    position: relative;
+.museum-title-wrap {
+    position: absolute;
+    bottom: var(--space-8);
+    left: var(--space-8);
+    right: var(--space-8);
     z-index: 1;
-    display: block;
-    padding: 24px;
 }
 
-.image-button span:first-child {
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-.image-button__sub {
-    font-size: 1.05rem;
-    color: rgba(255, 255, 255, 0.9);
-    margin-top: 8px;
-}
-
-.image-button:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.24);
-} 
-
-.museum-card iframe {
-    width: 100%;
-    height: 300px;
-    border: none;
-    border-radius: 10px;
-    margin-top: 18px;
-}
-
-table {
-    width: 100%;
-    margin: 18px 0 0 0;
-    border-collapse: collapse;
-    border-radius: 12px;
-    overflow: hidden;
-    background: rgba(2, 2, 2, 0.35);
-    border: 1px solid rgba(141, 110, 99, 0.35);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-}
-
-.museum-card table {
-    display: table; 
-}
-
-table th,
-table td {
-    padding: 14px 18px;
-    text-align: center;
-    border-bottom: 1px solid rgba(141, 110, 99, 0.25);
-    color: #f4eae1;
-    font-size: 1.15rem;
-    font-weight: bold;
-    word-wrap: break-word;
-}
-
-table th {
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    background: rgba(88, 64, 64, 0.9);
-}
-
-table thead {
-    background: linear-gradient(135deg, rgba(141, 110, 99, 0.95), rgba(93, 64, 55, 0.7));
-    border-bottom: 2px solid rgba(141, 110, 99, 0.9);
-}
-
-table thead th {
-    color: #ffffff;
-    font-family: 'StretchPro', serif;
-    font-size: 1.15rem;
-}
-
-table tbody tr {
-    transition: all 0.25s ease;
-}
-
-table tbody tr:nth-child(even) {
-    background: rgba(255, 255, 255, 0.02);
-}
-
-table tbody tr:hover {
-    background: rgba(141, 110, 99, 0.2);
-    border-bottom-color: rgba(141, 110, 99, 0.5);
-}
-
-table tbody tr:last-child td {
-    border-bottom: none;
-}
-
-html, body {
-    max-width: 100%;
-    overflow-x: hidden;
+.museum-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4.2vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: 0.03em;
+    color: var(--hero-text);
     margin: 0;
-    padding: 0;
+    text-transform: uppercase;
 }
 
-* {
-    box-sizing: border-box;
+/* Open Asymmetric Two-Column Body */
+.museum-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 0.75fr;
+    gap: var(--space-12);
+    align-items: start;
 }
 
-
-.table-responsive {
-    width: 100%;
-    overflow-x: auto;
-    margin: 20px 0;
-    display: block; /* ده اللي هيخلي الجدول يتفك من الـ flex */
+.museum-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
 }
 
-.table-responsive table {
-    width: 100%;
-    min-width: 500px;
-    border-collapse: collapse;
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(141, 110, 99, 0.4);
-    border-radius: 12px;
-}
-/* الكلاس الذي يحتوى الجدول لضمان التجاوب */
-.table-responsive {
-    width: 100%;
-    overflow-x: auto;
-    margin: 20px 0;
-    display: block;
+.museum-block {
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--color-hairline);
 }
 
-/* التنسيق الجمالي للجدول (نفس ألوانك وتصميمك) */
-table {
-    width: 100%;
-    min-width: 500px; /* يضمن عدم انضغاط الجدول */
-    border-collapse: collapse;
-    background: rgba(2, 2, 2, 0.35);
-    border: 1px solid rgba(141, 110, 99, 0.35);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+.museum-block:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
 }
 
-th, td {
-    padding: 14px 18px;
-    text-align: center;
-    border-bottom: 1px solid rgba(141, 110, 99, 0.25);
-    color: #f4eae1;
+.museum-block h2 {
+    font-family: var(--font-meta);
+    font-size: var(--text-section-label);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-4);
+}
+
+.museum-block p {
+    font-family: var(--font-serif);
     font-size: 1.15rem;
-    font-weight: bold;
+    line-height: 1.82;
+    color: var(--color-text-secondary);
+    max-width: 62ch;
+    margin-bottom: var(--space-4);
 }
 
-thead {
-    background: linear-gradient(135deg, rgba(141, 110, 99, 0.95), rgba(93, 64, 55, 0.7));
+.museum-block p:last-child {
+    margin-bottom: 0;
 }
 
-th {
-    color: #ffffff;
-    font-family: 'StretchPro', serif;
-    text-transform: uppercase;
+.museum-block ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
 }
 
-tbody tr:nth-child(even) {
-    background: rgba(255, 255, 255, 0.02);
+.museum-block li {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--color-accent);
 }
 
-/* تنسيق الجدول ليتطابق مع ألوان الكاردات */
-.table-responsive table {
+.museum-block li strong {
+    color: var(--color-text);
+}
+
+/* Clean Architectural Ticket Table (hairlines, no heavy box) */
+.table-responsive {
     width: 100%;
-    min-width: 500px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ticket-table {
+    width: 100%;
     border-collapse: collapse;
-    /* نفس خلفية الكارد */
-    background: rgba(255, 255, 255, 0.03); 
-    /* نفس إطار الكارد */
-    border: 1px solid rgba(255, 255, 255, 0.06); 
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
 }
 
-.table-responsive th, .table-responsive td {
-    padding: 16px;
-    text-align: center;
-    border-bottom: 1px solid rgba(141, 110, 99, 0.3);
-    color: #f4eae1; /* لون النص المعتمد في الـ p */
-    font-size: 1.1rem;
-}
-
-.table-responsive thead {
-    /* لون الهيدر ليتماشى مع التباين */
-    background: rgba(141, 110, 99, 0.2);
-}
-
-.table-responsive th {
-    font-family: 'StretchPro', serif;
-    color: #ffffff;
+.ticket-table caption {
+    caption-side: top;
+    text-align: left;
+    font-family: var(--font-meta);
+    font-size: var(--text-section-label);
+    font-weight: 600;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-3);
 }
 
-.table-responsive tbody tr:nth-child(even) {
-    background: rgba(255, 255, 255, 0.02);
+.ticket-table th,
+.ticket-table td {
+    padding: var(--space-4) var(--space-3);
+    text-align: left;
+    border-bottom: 1px solid var(--color-hairline);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+}
+
+.ticket-table th:not(:first-child),
+.ticket-table td:not(:first-child) {
+    text-align: right;
+}
+
+.ticket-table thead th {
+    font-family: var(--font-meta);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    border-bottom-color: var(--color-hairline-strong);
+}
+
+.ticket-table tbody th {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.ticket-table tbody td {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+}
+
+/* Map */
+.location-card iframe {
+    width: 100%;
+    height: 320px;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    background: var(--color-media-bg);
+    margin-bottom: var(--space-4);
+}
+
+/* Single Sticky Liquid Glass Quick-Action Card (right rail) */
+.museum-sidebar {
+    position: sticky;
+    top: calc(var(--space-24) + var(--space-2));
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.sidebar-label {
+    font-family: var(--font-meta);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.sidebar-facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+.sidebar-fact {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+}
+
+.sidebar-fact dt {
+    color: var(--color-text-muted);
+}
+
+.sidebar-fact dd {
+    color: var(--color-text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.booking-cta {
+    width: 100%;
+}
+
+.booking-note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+    .museum-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+    }
+
+    .museum-sidebar {
+        position: static;
+        order: -1;
+    }
+
+    .museum-cover {
+        aspect-ratio: 16 / 9;
+    }
+
+    .museum-title-wrap {
+        bottom: var(--space-5);
+        left: var(--space-5);
+        right: var(--space-5);
+    }
+}
+
+@media (max-width: 680px) {
+    .museum-page .page-section {
+        padding-top: calc(var(--space-24) + var(--space-10));
+    }
+}
+
+@media (max-width: 620px) {
+    .museum-cover {
+        aspect-ratio: 4 / 3;
+        margin-bottom: var(--space-6);
+    }
+
+    .museum-block p {
+        font-size: 1.05rem;
+    }
+
+    .ticket-table th,
+    .ticket-table td {
+        padding: var(--space-3) var(--space-2);
+        font-size: var(--text-sm);
+    }
+
+    .location-card iframe {
+        height: 260px;
+    }
+
+    .location-card .text-link {
+        width: auto;
+    }
 }

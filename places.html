@@ -2,176 +2,235 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Heritage Hub - Places</title>
-    <link rel="icon" type="image/png" href="./Assets/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Hub - Museums &amp; Historical Places</title>
+    <meta name="description" content="Browse 12 iconic Egyptian museums including the Grand Egyptian Museum, NMEC, Luxor Museum, Coptic Museum, and Museum of Islamic Art.">
+    <meta name="google-site-verification" content="rDNeEkD5ZaG2XZMLp-SoA4PHsp2YwhqiQZa2y5IDuEU">
+    <link rel="canonical" href="https://www.heritage-hub-eg.site/places.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Heritage Hub - Museums &amp; Historical Places">
+    <meta property="og:description" content="Browse 12 iconic Egyptian museums with ticket prices, opening hours, maps, and official booking links.">
+    <meta property="og:url" content="https://www.heritage-hub-eg.site/places.html">
+    <meta property="og:image" content="https://www.heritage-hub-eg.site/assets/Pics/pic07.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/Pics/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/Pics/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/Pics/apple-touch-icon.png">
+        <meta name="theme-color" content="#0d0c0b">
+    <script>(function(){try{var t=localStorage.getItem('hh-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+    <link rel="stylesheet" href="design-tokens.css">
     <link rel="stylesheet" href="common.css">
-    <link rel="stylesheet" href="places.css">
     <link rel="stylesheet" href="header.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/Pics/logo.ico">
-    <link rel="icon" type="image/png" sizes="16x16" href="./assets/Pics/logo.ico">
-    <link rel="apple-touch-icon" href="./assets/Pics/logo.ico">
-    <meta name="google-site-verification" content="rDNeEkD5ZaG2XZMLp-SoA4PHsp2YwhqiQZa2y5IDuEU" />
-    <meta name="description" content="Heritage Hub - Egypt's Historical Sites">
-    <meta name="keywords" content="Heritage Hub - Egypt heritage in one place" />
+    <link rel="stylesheet" href="places.css">
 </head>
 <body class="places-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <video autoplay muted loop id="bg-video">
-        <source src="./assets/Videos/vid01.mp4" type="video/mp4">
-    </video>
-    <div class="page-overlay"></div>
+    <div class="page-overlay" aria-hidden="true"></div>
 
     <header class="site-header">
         <div class="topbar">
-            <div class="logo">
-                <a href="index.html" class="logo-link">
-                    <img src="./assets/Pics/logo.ico" alt="Heritage Hub Logo" class="site-logo">
-                    <span class="logo-text">Heritage Hub</span>
-                </a>
-            </div>
+            <a href="index.html" class="logo-link">
+                <img src="./assets/Pics/logo.webp" alt="Heritage Hub logo" class="site-logo" width="34" height="34">
+                <span class="logo-text">Heritage Hub</span>
+            </a>
 
-            <nav class="top-nav">
+            <nav class="top-nav" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="places.html" aria-current="page">Places</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section id="places" class="page-section">
+            <header class="places-header">
+                <div>
+                    <span class="hero-label">Directory &middot; Museums &amp; Open Air Sites</span>
+                    <h1>Egypt's Heritage</h1>
+                </div>
+                <p>Curated historical summaries, opening hours, current ticket tables, maps, and official booking links across five cities.</p>
+            </header>
+
+            <div id="places-filter-bar" class="filter-bar places-filter-bar" role="group" aria-label="Filter destinations by category"></div>
+
+            <div class="places-featured">
+                <article class="featured-card">
+                    <div class="card-media">
+                        <img class="featured-card-image" src="./assets/Pics/pic000.webp" alt="National Museum of Egyptian Civilization" width="1200" height="720" decoding="async">
+                        <span class="card-category">Cairo &middot; Heritage Icon</span>
+                    </div>
+                    <div class="featured-copy">
+                        <h2>National Museum of Egyptian Civilization</h2>
+                        <p>A modern showcase of Egypt's living history, with royal artifacts and the Royal Mummies Hall.</p>
+                        <a class="place-btn" href="nmec.html">View Details &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="featured-card">
+                    <div class="card-media">
+                        <img class="featured-card-image" src="./assets/Pics/pic07.webp" alt="Grand Egyptian Museum" width="1200" height="720" decoding="async">
+                        <span class="card-category">Giza &middot; Must Visit</span>
+                    </div>
+                    <div class="featured-copy">
+                        <h2>Grand Egyptian Museum</h2>
+                        <p>The iconic museum near the Giza plateau, home to Tutankhamun's golden collection.</p>
+                        <a class="place-btn" href="gem.html">View Details &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="featured-card">
+                    <div class="card-media">
+                        <img class="featured-card-image" src="./assets/Pics/pic06.webp" alt="The Luxor Museum" width="1195" height="717" decoding="async">
+                        <span class="card-category">Luxor &middot; New Kingdom</span>
+                    </div>
+                    <div class="featured-copy">
+                        <h2>The Luxor Museum</h2>
+                        <p>A riverside museum featuring Theban artifacts from the New Kingdom in a calm gallery.</p>
+                        <a class="place-btn" href="luxor.html">View Details &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="featured-card">
+                    <div class="card-media">
+                        <img class="featured-card-image" src="./assets/Pics/pic0000.webp" alt="Sharm El Sheikh Museum" width="1200" height="719" loading="lazy" decoding="async">
+                        <span class="card-category">South Sinai</span>
+                    </div>
+                    <div class="featured-copy">
+                        <h2>Sharm El Sheikh Museum</h2>
+                        <p>The first antiquities museum in South Sinai presenting ancient Egyptian and Sinai heritage.</p>
+                        <a class="place-btn" href="sharm.html">View Details &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="featured-card">
+                    <div class="card-media">
+                        <img class="featured-card-image" src="./assets/Pics/pic08.webp" alt="The Egyptian Museum" width="736" height="442" loading="lazy" decoding="async">
+                        <span class="card-category">Cairo &middot; Tahrir</span>
+                    </div>
+                    <div class="featured-copy">
+                        <h2>The Egyptian Museum</h2>
+                        <p>Historic 1902 Cairo landmark housing one of the world’s richest Pharaonic collections.</p>
+                        <a class="place-btn" href="egyptian.html">View Details &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="featured-card">
+                    <div class="card-media">
+                        <img class="featured-card-image" src="./assets/Pics/pic0.webp" alt="The Museum of Islamic Art" width="1200" height="786" loading="lazy" decoding="async">
+                        <span class="card-category">Cairo &middot; Art &amp; Faith</span>
+                    </div>
+                    <div class="featured-copy">
+                        <h2>The Museum of Islamic Art</h2>
+                        <p>One of the largest Islamic art collections globally, spanning manuscripts, ceramics, and textiles.</p>
+                        <a class="place-btn" href="islamic.html">View Details &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="featured-card">
+                    <div class="card-media">
+                        <img class="featured-card-image" src="./assets/Pics/pic00.webp" alt="The Coptic Museum" width="1200" height="720" loading="lazy" decoding="async">
+                        <span class="card-category">Old Cairo</span>
+                    </div>
+                    <div class="featured-copy">
+                        <h2>The Coptic Museum</h2>
+                        <p>Unique collection of Coptic manuscripts, icons, woodwork, and early Christian art.</p>
+                        <a class="place-btn" href="coptic.html">View Details &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="featured-card">
+                    <div class="card-media">
+                        <img class="featured-card-image" src="./assets/Pics/pic09.webp" alt="Alexandria National Museum" width="1047" height="864" loading="lazy" decoding="async">
+                        <span class="card-category">Alexandria</span>
+                    </div>
+                    <div class="featured-copy">
+                        <h2>Alexandria National Museum</h2>
+                        <p>Italian-style palace tracing Alexandria’s story from Pharaonic to modern eras.</p>
+                        <a class="place-btn" href="alexandria.html">View Details &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="featured-card">
+                    <div class="card-media">
+                        <img class="featured-card-image" src="./assets/Pics/mumi.webp" alt="The Mummification Museum" width="739" height="1024" loading="lazy" decoding="async">
+                        <span class="card-category">Luxor</span>
+                    </div>
+                    <div class="featured-copy">
+                        <h2>The Mummification Museum</h2>
+                        <p>Dedicated to the tools, materials, and ritual art of ancient Egyptian mummification.</p>
+                        <a class="place-btn" href="Mummification museum.html">View Details &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="featured-card">
+                    <div class="card-media">
+                        <img class="featured-card-image" src="./assets/Pics/royal.webp" alt="The Royal Chariots Museum" width="645" height="423" loading="lazy" decoding="async">
+                        <span class="card-category">Cairo &middot; Royal</span>
+                    </div>
+                    <div class="featured-copy">
+                        <h2>The Royal Chariots Museum</h2>
+                        <p>Golden state carriages, chariots, and equestrian gear of the Muhammad Ali Dynasty.</p>
+                        <a class="place-btn" href="Royal Chariots Museum.html">View Details &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="featured-card">
+                    <div class="card-media">
+                        <img class="featured-card-image" src="./assets/Pics/prince-mohamed-ali-palace.webp" alt="Prince Mohamed Aly Palace" width="1200" height="800" loading="lazy" decoding="async">
+                        <span class="card-category">Cairo &middot; Palace</span>
+                    </div>
+                    <div class="featured-copy">
+                        <h2>Prince Mohamed Aly Palace</h2>
+                        <p>Manial palace museum blending Islamic, Ottoman, and Moorish architecture with gardens.</p>
+                        <a class="place-btn" href="Prince Mohamed Aly Palace.html">View Details &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="featured-card">
+                    <div class="card-media">
+                        <img class="featured-card-image" src="./assets/Pics/graeco-roman-museum.webp" alt="Graeco-Roman Museum" width="487" height="509" loading="lazy" decoding="async">
+                        <span class="card-category">Alexandria &middot; Classical</span>
+                    </div>
+                    <div class="featured-copy">
+                        <h2>Graeco-Roman Museum</h2>
+                        <p>Statues, coins, and classical artifacts spanning Egypt’s Ptolemaic and Roman centuries.</p>
+                        <a class="place-btn" href="Graeco-Roman Museum.html">View Details &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span class="footer-brand">Heritage Hub</span>
+            <nav class="footer-links" aria-label="Footer navigation">
                 <a href="index.html">Home</a>
                 <a href="places.html">Places</a>
                 <a href="about.html">About</a>
                 <a href="contact.html">Contact</a>
             </nav>
+            <p>&copy; 2026 Heritage Hub. All rights reserved.</p>
         </div>
-    </header> <section id="places" class="page-section active">
-        <div class="places-hero">
-            <div class="places-copy">
-                <span class="hero-label">Explore</span>
-                <h1>Discover Egypt<span class="planolla-s">’ s</span> Greatest Muse<span class="transparent-text">ums</span></h1>
-                <p>Navigate through iconic heritage destinations with crisp descriptions, easy access and a modern layout designed for travelers and culture seekers.</p>
-                <a class="hero-btn" href="index.html">Back to Home</a>
-            </div>
-            
-            <div class="places-featured">
-                <article class="featured-card">
-                    <img src="./assets/Pics/pic000.jpeg" alt="NMEC">
-                    <div class="featured-copy">
-                        <span>Heritage Icon</span>
-                        <h3>National Museum of Egyptian Civilization</h3>
-                        <p>A modern showcase of Egypt's living history, with royal artifacts and immersive exhibits.</p>
-                        <a class="place-btn" href="nmec.html">View Details</a>
-                    </div>
-                </article>
-                <article class="featured-card">
-                    <img src="./assets/Pics/pic07.jpeg" alt="Grand Egyptian Museum">
-                    <div class="featured-copy">
-                        <span>Must Visit</span>
-                        <h3>Grand Egyptian Museum</h3>
-                        <p>The iconic new museum on the Giza plateau, home to Tutankhamun's golden collection and immersive ancient displays.</p>
-                        <a class="place-btn" href="gem.html">View Details</a>
-                    </div>
-                </article>
-
-                <article class="featured-card">
-                    <img src="./assets/Pics/pic06.jpeg" alt="The Luxor Museum">
-                    <div class="featured-copy">
-                        <span>Historic Collection</span>
-                        <h3>The Luxor Museum</h3>
-                        <p>A riverside museum featuring Theban artifacts from the New Kingdom, with a calm, elegant display of ancient kings.</p>
-                        <a class="place-btn" href="luxor.html">View Details</a>
-                    </div>
-                </article>
-
-                <article class="featured-card">
-                    <img src="./assets/Pics/pic0000.jpeg" alt="Sharm Museum">
-                    <div class="featured-copy">
-                        <span>Coastal Heritage</span>
-                        <h3>Sharm El Sheikh Museum</h3>
-                        <p>South Sinai museum presenting ancient Egyptian civilization and unique heritage.</p>
-                        <a class="place-btn" href="sharm.html">View Details</a>
-                    </div>
-                </article>
-
-                <article class="featured-card">
-                    <img class="place-card-image" src="./assets/Pics/pic08.jpeg" alt="The Egyptian Museum">
-                    <div class="featured-copy">
-                        <span>Pharaonic Treasures</span>
-                        <h3>The Egyptian Museum</h3>
-                        <p>Historic Cairo museum near Tahrir Square, home to one of the world’s richest collections of Pharaonic treasures.</p>
-                        <a class="place-btn" href="egyptian.html">View Details</a>
-                    </div>
-                </article>
-
-                <article class="featured-card">
-                    <img class="place-card-image" src="./assets/Pics/pic0.jpeg" alt="Museum of Islamic Art">
-                    <div class="featured-copy">
-                        <span>Art & Faith</span>
-                        <h3>The Museum of Islamic Art</h3>
-                        <p>Largest Islamic art museum in the world, presenting treasures from Egypt, the Arabian Peninsula, Andalusia and beyond.</p>
-                        <a class="place-btn" href="islamic.html">View Details</a>
-                    </div>
-                </article>
-
-                <article class="featured-card">
-                    <img class="place-card-image" src="./assets/Pics/pic00.jpeg" alt="The Coptic Museum">
-                    <div class="featured-copy">
-                        <span>Sacred Heritage</span>
-                        <h3>The Coptic Museum</h3>
-                        <p>Unique collection of Coptic manuscripts, icons, woodwork and ancient religious art housed in Old Cairo.</p>
-                        <a class="place-btn" href="coptic.html">View Details</a>
-                    </div>
-                </article>
-
-                <article class="featured-card">
-                    <img class="place-card-image" src="./assets/Pics/pic09.jpeg" alt="Alexandria National Museum">
-                    <div class="featured-copy">
-                        <span>Mediterranean Legacy</span>
-                        <h3>Alexandria National Museum</h3>
-                        <p>Modern museum in Alexandria displaying ancient artifacts, royal statues and the city’s Mediterranean heritage.</p>
-                        <a class="place-btn" href="alexandria.html">View Details</a>
-                    </div>
-                </article>
-
-                <article class="featured-card">
-                    <img class="place-card-image" src="./assets/Pics/mumi.jpg" alt="The Mummification Museum">
-                    <div class="featured-copy">
-                        <span>ANCIENT MYSTERIES</span>
-                        <h3>The Mummification Museum</h3>
-                        <p>A unique museum in Luxor entirely dedicated to the art of ancient Egyptian mummification.</p>
-                        <a class="place-btn" href="Mummification museum.html">View Details</a>
-                    </div>
-                </article>
-                <article class="featured-card">
-                    <img src="./assets/Pics/royal.jpg" alt="Royal Chariots Museum" class="place-card-image">
-                    <div class="featured-copy">
-                    <span>Royal Heritage</span>
-                    <h3>The Royal Chariots Museum</h3>
-                    <p>A rare and luxurious museum in Cairo showcasing the majestic royal carriages, golden chariots, and historical equestrian gear used by the Muhammad Ali Dynasty.</p>
-                    <a class="place-btn" href="Royal Chariots Museum.html">View Details</a>
-                     </div>
-                </article>
-
-                <article class="featured-card">
-    <img src="./assets/Pics/prince-mohamed-ali-palace.jpg" alt="Prince Mohamed Aly Palace" class="place-card-image">
-    <div class="featured-copy">
-        <span>Royal Heritage</span>
-        <h3>Prince Mohamed Aly Palace</h3>
-        <p>A spectacular royal palace museum in Manial, Cairo, blending Islamic, Ottoman, and Moorish architectural styles with lavish gardens and opulent historic halls.</p>
-        <a class="place-btn" href="Prince Mohamed Aly Palace.html">View Details</a>
-    </div>
-</article>
-
-     <article class="featured-card">
-<img src="./assets/Pics/Graeco-Roman Museum.bmp" alt="Graeco-Roman Museum" class="place-card-image">
-    <div class="featured-copy">
-        <span>Classical Heritage</span>
-        <h3>Greco-Roman Museum</h3>
-        <p>A magnificent historical museum in Alexandria housing a massive collection of rare artifacts, statues, and coins that trace Egypt's classical age.</p>
-        <a class="place-btn" href="Graeco-Roman Museum.html">View Details</a>
-    </div>
-</article>
-
-    </section>
-
-    <footer class="site-footer">
-        <p>&copy; 2026 Heritage Hub. All rights reserved.</p>
     </footer>
 
     <script src="script.js"></script>
+    <script src="places.js"></script>
 </body>
 </html>

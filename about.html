@@ -4,77 +4,125 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Heritage Hub - About Us</title>
+    <meta name="description" content="Learn about the Heritage Hub mission, vision, and team connecting travelers and researchers to Egypt's museums.">
+    <meta name="google-site-verification" content="rDNeEkD5ZaG2XZMLp-SoA4PHsp2YwhqiQZa2y5IDuEU">
+    <link rel="canonical" href="https://www.heritage-hub-eg.site/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Heritage Hub - About Us">
+    <meta property="og:description" content="Learn about the Heritage Hub mission, vision, and team connecting travelers and researchers to Egypt's museums.">
+    <meta property="og:url" content="https://www.heritage-hub-eg.site/about.html">
+    <meta property="og:image" content="https://www.heritage-hub-eg.site/assets/Pics/pic07.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/Pics/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/Pics/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/Pics/apple-touch-icon.png">
+        <meta name="theme-color" content="#0d0c0b">
+    <script>(function(){try{var t=localStorage.getItem('hh-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+    <link rel="stylesheet" href="design-tokens.css">
     <link rel="stylesheet" href="common.css">
-    <link rel="stylesheet" href="about.css">
     <link rel="stylesheet" href="header.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/Pics/logo.ico">
-    <link rel="icon" type="image/png" sizes="16x16" href="./assets/Pics/logo.ico">
-    <link rel="apple-touch-icon" href="./assets/Pics/logo.ico">
-    <meta name="google-site-verification" content="rDNeEkD5ZaG2XZMLp-SoA4PHsp2YwhqiQZa2y5IDuEU" />
-    <meta name="description" content="Heritage Hub - Egypt's Historical Sites">
-    <meta name="keywords" content="Heritage Hub - Egypt heritage in one place" />
+    <link rel="stylesheet" href="about.css">
 </head>
 <body class="about-page">
-    <video autoplay muted loop id="bg-video">
-        <source src="./assets/Videos/vid01.mp4" type="video/mp4">
-    </video>
-    
-    <div class="page-overlay"></div>
-<header  class="site-header">
-    <div class="topbar">
-        <div class="logo">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="page-overlay" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="topbar">
             <a href="index.html" class="logo-link">
-                <img src="./assets/Pics/logo.ico" alt="Heritage Hub Logo" class="site-logo">
+                <img src="./assets/Pics/logo.webp" alt="Heritage Hub logo" class="site-logo" width="34" height="34">
                 <span class="logo-text">Heritage Hub</span>
             </a>
+
+            <nav class="top-nav" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="places.html">Places</a>
+                <a href="about.html" aria-current="page">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
         </div>
+    </header>
 
-        <nav class="top-nav">
-            <a href="index.html">Home</a>
-            <a href="places.html">Places</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </div>
-    <section id="about" class="page-section active">
-        <a class="hero-btn right-home-btn" href="index.html">Home</a>
-        <br>
-        <br>
-        <h1>About <span class="about-us">Us</span></h1>
+    <main id="main-content">
+        <section id="about" class="page-section">
+            <header class="about-header">
+                <span class="hero-label">About the Project</span>
+                <h1>About <span class="about-us">Us</span></h1>
+            </header>
 
-        <div class="mission-vision">
-            <h2>Our Vision</h2>
-            <p>To become the leading digital gateway that connects the world to Egypt's timeless treasures, making historical information accessible to every visitor and researcher.</p>
+            <div class="about-row">
+                <h2>Vision</h2>
+                <p>To become the leading digital gateway that connects the world to Egypt's timeless treasures, making historical information accessible to every visitor and researcher.</p>
+            </div>
 
-            <h2>Our Mission</h2>
-            <p>To revive the passion for Egyptian heritage by providing accurate and updated data about museums and archaeological sites, helping tourists and citizens explore Egypt's greatness with ease.</p>
-        </div>
+            <div class="about-row">
+                <h2>Mission</h2>
+                <p>To revive passion for Egyptian heritage by providing clear and reliable data about museums and archaeological sites, helping tourists and citizens explore Egypt with ease.</p>
+            </div>
 
-        <hr>
+            <div class="about-row">
+                <h2>What We Document</h2>
+                <ul class="about-features">
+                    <li>
+                        <strong>Schedules &amp; Ticket Rates</strong>
+                        <span>Clear opening hours and separate admission pricing for Egyptians and international visitors.</span>
+                    </li>
+                    <li>
+                        <strong>Maps &amp; Directions</strong>
+                        <span>Verified coordinates, embedded maps, and one-tap Google Maps navigation links for each landmark.</span>
+                    </li>
+                    <li>
+                        <strong>Historical Context &amp; Official Booking</strong>
+                        <span>Concise introductions paired directly with Egypt’s official museum ticketing pages.</span>
+                    </li>
+                </ul>
+            </div>
 
-        <div class="website-importance">
-            <h2>Why Heritage Hub?</h2>
-            <p>This platform was created to bridge the gap between history and technology. We provide essential details for every traveler:</p>
-            <ul>
-                <li>Updated museum schedules and ticket prices.</li>
-                <li>Direct integration with Google Maps for easy navigation.</li>
-                <li>Concise historical summaries for each landmark.</li>
-            </ul>
-        </div>
-
-        <div class="team-footer">
-            <p>Developed with passion by the <strong>Heritage Hub Team</strong>.</p>
-        </div>
-
-        <div class="credits">
-            <p><strong>Kerolos Shokry : </strong>Founder, Lead Developer (HTML Structure & UX Enhancements)</p>
-            <p><strong>Haidy Emad : </strong>Co-Founder, Creative Director & UI/UX Specialist</p>
-            <p><strong>Mariam Ahmed & Nouran Bahaa : </strong>Content Strategy & Research </p>
-        </div>
-    </section>
+            <div class="about-row">
+                <h2>Team &amp; Colophon</h2>
+                <div class="credits-list">
+                    <div class="credit-row">
+                        <strong>Kerolos Shokry</strong>
+                        <span>Founder, Lead Developer &mdash; Project Structure &amp; HTML</span>
+                    </div>
+                    <div class="credit-row">
+                        <strong>Haidy Emad</strong>
+                        <span>Co-Founder &mdash; UI Design, CSS Styling &amp; Interactivity</span>
+                    </div>
+                    <div class="credit-row">
+                        <strong>Mariam Ahmed &amp; Nouran Bahaa</strong>
+                        <span>Data Research &amp; Information Collection</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 Heritage Hub. All rights reserved.</p>
+        <div class="footer-inner">
+            <span class="footer-brand">Heritage Hub</span>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="index.html">Home</a>
+                <a href="places.html">Places</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <p>&copy; 2026 Heritage Hub. All rights reserved.</p>
+        </div>
     </footer>
 
     <script src="script.js"></script>
