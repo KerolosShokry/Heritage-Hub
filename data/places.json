@@ -396,6 +396,35 @@
       "lat": "31.19926",
       "lng": "29.90687",
       "legacyPage": "Graeco-Roman Museum.html"
+    },
+    {
+      "id": "dsfa",
+      "category": "open-air",
+      "title": "dsfa",
+      "shortTitle": "fasdfasf",
+      "badge": "dsa",
+      "summary": "sadfasf fasfasfsafasfasfsfasfsafasfsaf",
+      "overview": [
+        "safdsa"
+      ],
+      "tickets": {
+        "adultsForeign": "fasdf",
+        "adultsEgyptian": "asffasfsa",
+        "studentsForeign": "fasfas",
+        "studentsEgyptian": "sfasafasf"
+      },
+      "hours": [
+        {
+          "label": "Daily:",
+          "value": "09:00 AM to 05:00 PM"
+        }
+      ],
+      "bookingUrl": "",
+      "bookingTitle": "Book fasdfasf",
+      "bookingSub": "Official booking portal",
+      "image": "./assets/Pics/dsfa-1798483240574.png",
+      "lat": "90",
+      "lng": "180"
     }
   ]
 }
