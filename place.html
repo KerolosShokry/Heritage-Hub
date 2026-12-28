@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Hub - Place Details</title>
+    <meta name="description" content="Explore Egyptian museums and open air historical sites with ticket prices, opening hours, maps, and official booking links.">
+    <meta name="theme-color" content="#0d0c0b">
+    <script>(function(){try{var t=localStorage.getItem('hh-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/Pics/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/Pics/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/Pics/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+    <link rel="stylesheet" href="design-tokens.css">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="museum.css">
+</head>
+<body class="museum-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="page-overlay" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="topbar">
+            <a href="index.html" class="logo-link">
+                <img src="./assets/Pics/logo.webp" alt="Heritage Hub logo" class="site-logo" width="34" height="34">
+                <span class="logo-text">Heritage Hub</span>
+            </a>
+
+            <nav class="top-nav" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="places.html" aria-current="page">Places</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="page-section" id="dynamic-place-root">
+            <div class="museum-toolbar">
+                <a class="back-btn" href="places.html">&larr; All Places</a>
+            </div>
+            <p id="place-status" role="status" aria-live="polite">Loading destination&hellip;</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span class="footer-brand">Heritage Hub</span>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="index.html">Home</a>
+                <a href="places.html">Places</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <p>&copy; 2026 Heritage Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="place.js"></script>
+</body>
+</html>

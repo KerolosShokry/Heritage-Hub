@@ -1,0 +1,401 @@
+{
+  "categories": [
+    {
+      "id": "museum",
+      "label": "Museums"
+    },
+    {
+      "id": "open-air",
+      "label": "Open Air Sites"
+    }
+  ],
+  "places": [
+    {
+      "id": "nmec",
+      "category": "museum",
+      "title": "National Museum of Egyptian Civilization",
+      "shortTitle": "National Museum of Egyptian Civilization",
+      "badge": "Cairo · Heritage Icon",
+      "summary": "A modern showcase of Egypt's living history, with royal artifacts and the Royal Mummies Hall.",
+      "overview": [
+        "National Museum of Egyptian Civilization is a major museum in Cairo that showcases around 50,000 artifacts covering Egypt's history from prehistoric times to the present. Located in Old Cairo overlooking Ain El Sira Lake, it features a wide range of items including manuscripts, paintings, and antiquities. The museum officially opened on April 3, 2021, marked by the famous Pharaohs' Golden Parade, when 22 royal mummies were moved there from the Egyptian Museum."
+      ],
+      "tickets": {
+        "adultsForeign": "550 EGP",
+        "adultsEgyptian": "90 EGP",
+        "studentsForeign": "300 EGP",
+        "studentsEgyptian": "45 EGP"
+      },
+      "hours": [
+        {
+          "label": "Daily:",
+          "value": "09:00 AM to 05:00 PM"
+        },
+        {
+          "label": "Note:",
+          "value": "Tickets office closes at 04:00 PM."
+        }
+      ],
+      "bookingUrl": "https://egymonuments.com/nmec/tickets",
+      "bookingTitle": "Book NMEC Tickets",
+      "bookingSub": "Official Egypt Monuments booking",
+      "image": "./assets/Pics/pic000.webp",
+      "lat": "30.0076",
+      "lng": "31.2484",
+      "legacyPage": "nmec.html"
+    },
+    {
+      "id": "gem",
+      "category": "museum",
+      "title": "The Grand Egyptian Museum (GEM)",
+      "shortTitle": "Grand Egyptian Museum",
+      "badge": "Giza · Must Visit",
+      "summary": "The iconic museum near the Giza plateau, home to Tutankhamun's golden collection.",
+      "overview": [
+        "The Grand Egyptian Museum is a modern cultural landmark near the Giza pyramids built to display Egypt's greatest archaeological finds. Designed as the largest archaeological museum in the world, it houses more than 100,000 artifacts, including the full Tutankhamun collection, monumental statues, and daily life objects from the Old, Middle, and New Kingdoms. Its galleries trace Egypt from the predynastic era through the Greco-Roman period in a glass-clad building that opens directly onto the plateau."
+      ],
+      "tickets": {
+        "adultsForeign": "350 EGP",
+        "adultsEgyptian": "60 EGP",
+        "studentsForeign": "200 EGP",
+        "studentsEgyptian": "35 EGP"
+      },
+      "hours": [
+        {
+          "label": "Daily:",
+          "value": "10:00 AM to 06:00 PM"
+        }
+      ],
+      "bookingUrl": "https://tickets.gem.eg/",
+      "bookingTitle": "Book GEM Tickets",
+      "bookingSub": "Official Grand Egyptian Museum booking",
+      "image": "./assets/Pics/pic07.webp",
+      "lat": "29.9950",
+      "lng": "31.1193",
+      "legacyPage": "gem.html"
+    },
+    {
+      "id": "luxor",
+      "category": "museum",
+      "title": "The Luxor Museum",
+      "shortTitle": "The Luxor Museum",
+      "badge": "Luxor · New Kingdom",
+      "summary": "A riverside museum featuring Theban artifacts from the New Kingdom in a calm gallery.",
+      "overview": [
+        "The Luxor Museum is a cultural museum located on the Nile Corniche in Luxor, displaying artifacts from the Theban temples and the Valley of the Kings. Opened in 1975, it is renowned for its carefully curated New Kingdom collection, including statues, reliefs, and the reconstructed royal barque of Tutankhamun. The museum's simple gallery design helps visitors follow Luxor's archaeological story from the temple builders to the height of pharaonic civilization."
+      ],
+      "tickets": {
+        "adultsForeign": "260 EGP",
+        "adultsEgyptian": "55 EGP",
+        "studentsForeign": "140 EGP",
+        "studentsEgyptian": "30 EGP"
+      },
+      "hours": [
+        {
+          "label": "Daily:",
+          "value": "08:30 AM to 05:00 PM"
+        }
+      ],
+      "bookingUrl": "https://egymonuments.com/details/LuxorMuseum",
+      "bookingTitle": "Book Luxor Museum",
+      "bookingSub": "Official Egypt Monuments booking",
+      "image": "./assets/Pics/pic06.webp",
+      "lat": "25.70773",
+      "lng": "32.64449",
+      "legacyPage": "luxor.html"
+    },
+    {
+      "id": "sharm",
+      "category": "museum",
+      "title": "Sharm El Sheikh Museum",
+      "shortTitle": "Sharm El Sheikh Museum",
+      "badge": "South Sinai",
+      "summary": "The first antiquities museum in South Sinai presenting ancient Egyptian and Sinai heritage.",
+      "overview": [
+        "The Sharm El Sheikh Museum is the first Egyptian antiquities museum in South Sinai. Opened in 2020 on Airport Road, it covers an area of 190,000 square meters and displays approximately 5,200 artifacts showcasing ancient Egyptian civilization and the heritage of Sinai.",
+        "Opening Date: Inaugurated in 2020 following construction that began in 2003.",
+        "Exhibition Theme: Presents the history of Egyptian civilization, the relationship between humans and the environment, and the development of sciences and crafts, including mummified animals from Saqqara."
+      ],
+      "tickets": {
+        "adultsForeign": "200 EGP",
+        "adultsEgyptian": "40 EGP",
+        "studentsForeign": "100 EGP",
+        "studentsEgyptian": "20 EGP"
+      },
+      "hours": [
+        {
+          "label": "Morning Shift:",
+          "value": "Daily 10:00 AM – 01:00 PM (last entry: 12:00 PM)"
+        },
+        {
+          "label": "Evening Shift:",
+          "value": "Daily 05:00 PM – 11:00 PM (last entry: 10:00 PM)"
+        }
+      ],
+      "bookingUrl": "https://egymonuments.com/details/SharmElSheikhMuseum",
+      "bookingTitle": "Book Sharm Museum",
+      "bookingSub": "Official Egypt Monuments booking",
+      "image": "./assets/Pics/pic0000.webp",
+      "lat": "27.93233",
+      "lng": "34.34831",
+      "legacyPage": "sharm.html"
+    },
+    {
+      "id": "egyptian",
+      "category": "museum",
+      "title": "The Egyptian Museum",
+      "shortTitle": "The Egyptian Museum",
+      "badge": "Cairo · Tahrir",
+      "summary": "Historic 1902 Cairo landmark housing one of the world’s richest Pharaonic collections.",
+      "overview": [
+        "The Egyptian Museum in Cairo, located near Tahrir Square, is one of the world's most famous museums. Established in 1835, it was relocated several times—from Azbakeya Garden to the Citadel, then to Bulaq by Auguste Mariette, before moving to Giza due to flooding. Its current building was opened in 1902 by Gaston Maspero during the reign of Khedive Abbas Helmy II, and it houses over 180,000 artifacts. The museum's pink-granite building holds one of the largest public collections of Pharaonic art in the world."
+      ],
+      "tickets": {
+        "adultsForeign": "200 EGP",
+        "adultsEgyptian": "40 EGP",
+        "studentsForeign": "100 EGP",
+        "studentsEgyptian": "20 EGP"
+      },
+      "hours": [
+        {
+          "label": "Daily:",
+          "value": "09:00 AM to 05:00 PM"
+        }
+      ],
+      "bookingUrl": "https://egymonuments.com/details/EgyptianMuseum",
+      "bookingTitle": "Book Egyptian Museum",
+      "bookingSub": "Official Egypt Monuments booking",
+      "image": "./assets/Pics/pic08.webp",
+      "lat": "30.04778",
+      "lng": "31.23333",
+      "legacyPage": "egyptian.html"
+    },
+    {
+      "id": "islamic",
+      "category": "museum",
+      "title": "The Museum of Islamic Art",
+      "shortTitle": "The Museum of Islamic Art",
+      "badge": "Cairo · Art & Faith",
+      "summary": "One of the largest Islamic art collections globally, spanning manuscripts, ceramics, and textiles.",
+      "overview": [
+        "The Museum of Islamic Art in Cairo is one of the largest museums of Islamic art in the world. Founded in 1881 and housed in the Bab al-Khalq building, it contains rare manuscripts, ceramics, woodwork, metalwork, and textiles dating from the 7th to the 19th century. The museum highlights the artistic and scientific achievements of Islamic civilization across Egypt and the wider region."
+      ],
+      "tickets": {
+        "adultsForeign": "200 EGP",
+        "adultsEgyptian": "40 EGP",
+        "studentsForeign": "120 EGP",
+        "studentsEgyptian": "25 EGP"
+      },
+      "hours": [
+        {
+          "label": "Daily:",
+          "value": "09:00 AM to 04:00 PM"
+        }
+      ],
+      "bookingUrl": "https://egymonuments.com/details/IslamicMuseum",
+      "bookingTitle": "Visit Islamic Art Museum",
+      "bookingSub": "Official Egypt Monuments page",
+      "image": "./assets/Pics/pic0.webp",
+      "lat": "30.04472",
+      "lng": "31.25278",
+      "legacyPage": "islamic.html"
+    },
+    {
+      "id": "coptic",
+      "category": "museum",
+      "title": "The Coptic Museum",
+      "shortTitle": "The Coptic Museum",
+      "badge": "Old Cairo",
+      "summary": "Unique collection of Coptic manuscripts, icons, woodwork, and early Christian art.",
+      "overview": [
+        "The Coptic Museum in Old Cairo preserves Egypt's Christian heritage with a wide collection of icons, textiles, manuscripts, and church artifacts from the Byzantine and Coptic periods. Founded in 1910 near the Hanging Church, it holds one of the world’s most important collections of Coptic art, showing the transition from ancient Egyptian belief systems to early Christian faith in Egypt."
+      ],
+      "tickets": {
+        "adultsForeign": "120 EGP",
+        "adultsEgyptian": "30 EGP",
+        "studentsForeign": "70 EGP",
+        "studentsEgyptian": "20 EGP"
+      },
+      "hours": [
+        {
+          "label": "Daily:",
+          "value": "09:00 AM to 05:00 PM"
+        }
+      ],
+      "bookingUrl": "https://egymonuments.com/details/CopticMuseum",
+      "bookingTitle": "Visit Coptic Museum",
+      "bookingSub": "Official Egypt Monuments page",
+      "image": "./assets/Pics/pic00.webp",
+      "lat": "30.00563",
+      "lng": "31.23055",
+      "legacyPage": "coptic.html"
+    },
+    {
+      "id": "alexandria",
+      "category": "museum",
+      "title": "Alexandria National Museum",
+      "shortTitle": "Alexandria National Museum",
+      "badge": "Alexandria",
+      "summary": "Italian-style palace tracing Alexandria’s story from Pharaonic to modern eras.",
+      "overview": [
+        "Alexandria National Museum is a major museum in Egypt that opened in 2003 in an Italian-style palace on Fouad Street. It contains more than 1,800 artifacts illustrating the history of Alexandria from the Pharaonic period through the Ptolemaic, Roman, Byzantine, Islamic, and modern eras. The collection was gathered from leading institutions such as the Egyptian Museum, Coptic Museum, and Museum of Islamic Art, along with artifacts recovered from underwater sites. Arranged across three floors, it features notable works such as statues of Isis, marble portraits, coins, and a statue of Venus."
+      ],
+      "tickets": {
+        "adultsForeign": "180 EGP",
+        "adultsEgyptian": "35 EGP",
+        "studentsForeign": "90 EGP",
+        "studentsEgyptian": "15 EGP"
+      },
+      "hours": [
+        {
+          "label": "Daily:",
+          "value": "09:00 AM to 05:00 PM"
+        }
+      ],
+      "bookingUrl": "https://egymonuments.com/details/AlexandriaNationalMuseum",
+      "bookingTitle": "Book Alexandria Museum",
+      "bookingSub": "Official Egypt Monuments booking",
+      "image": "./assets/Pics/pic09.webp",
+      "lat": "31.2007",
+      "lng": "29.9132",
+      "legacyPage": "alexandria.html"
+    },
+    {
+      "id": "mummification",
+      "category": "museum",
+      "title": "The Mummification Museum",
+      "shortTitle": "The Mummification Museum",
+      "badge": "Luxor",
+      "summary": "Dedicated to the tools, materials, and ritual art of ancient Egyptian mummification.",
+      "overview": [
+        "A unique museum in Luxor entirely dedicated to the art of ancient Egyptian mummification, showcasing the tools, materials, and organic remains involved in the journey to the afterlife."
+      ],
+      "tickets": {
+        "adultsForeign": "220 EGP",
+        "adultsEgyptian": "20 EGP",
+        "studentsForeign": "110 EGP",
+        "studentsEgyptian": "5 EGP"
+      },
+      "hours": [
+        {
+          "label": "Summer Hours:",
+          "value": "Morning 09:00 AM – 12:00 PM (last entry) | Evening 05:00 PM – 07:00 PM (last entry)"
+        },
+        {
+          "label": "Winter & Ramadan Hours:",
+          "value": "Morning 09:00 AM – 01:00 PM (last entry) | Evening 05:00 PM – 07:00 PM (last entry)"
+        }
+      ],
+      "bookingUrl": "https://egymonuments.com/details/MummificationMuseumLuxor",
+      "bookingTitle": "Book Mummification Museum",
+      "bookingSub": "Official Egypt Monuments booking",
+      "image": "./assets/Pics/mumi.webp",
+      "lat": "25.70222",
+      "lng": "32.63972",
+      "legacyPage": "Mummification museum.html"
+    },
+    {
+      "id": "royal-chariots",
+      "category": "museum",
+      "title": "Royal Chariots Museum",
+      "shortTitle": "The Royal Chariots Museum",
+      "badge": "Cairo · Royal",
+      "summary": "Golden state carriages, chariots, and equestrian gear of the Muhammad Ali Dynasty.",
+      "overview": [
+        "The Royal Carriages Museum in Boulaq, Cairo, is one of the oldest specialized museums in the world. Established during the reign of Khedive Ismail, it houses a rare collection of royal carriages, golden state chariots, and historical equestrian gear used by the Muhammad Ali Dynasty for official ceremonies and royal processions."
+      ],
+      "tickets": {
+        "adultsForeign": "300 EGP",
+        "adultsEgyptian": "30 EGP",
+        "studentsForeign": "150 EGP",
+        "studentsEgyptian": "10 EGP"
+      },
+      "hours": [
+        {
+          "label": "Summer & Winter Hours:",
+          "value": "Daily 09:00 AM – 04:00 PM"
+        },
+        {
+          "label": "Ramadan Hours:",
+          "value": "Daily 09:00 AM – 02:00 PM"
+        }
+      ],
+      "bookingUrl": "https://egymonuments.com/details/RoyalChariotsMuseum",
+      "bookingTitle": "Book Royal Chariots Museum",
+      "bookingSub": "Official Egypt Monuments booking",
+      "image": "./assets/Pics/royal.webp",
+      "lat": "30.0558",
+      "lng": "31.2311",
+      "legacyPage": "Royal Chariots Museum.html"
+    },
+    {
+      "id": "manial-palace",
+      "category": "museum",
+      "title": "Prince Mohamed Aly Palace",
+      "shortTitle": "Prince Mohamed Aly Palace",
+      "badge": "Cairo · Palace",
+      "summary": "Manial palace museum blending Islamic, Ottoman, and Moorish architecture with gardens.",
+      "overview": [
+        "The Prince Mohamed Aly Palace (Manial Palace) in Cairo is a breathtaking architectural masterpiece built between 1901 and 1929. Designed by the prince himself, the palace complex is renowned for its unique fusion of Ottoman, Moorish, Persian, and traditional Egyptian Islamic styles, all set within a rare botanical garden.",
+        "Exhibition Theme: The museum consists of unique pavilions housing rare collections of manuscripts, Islamic art, family portraits, historic weaponry, and the magnificent Throne Hall with its famous sunburst ceiling."
+      ],
+      "tickets": {
+        "adultsForeign": "220 EGP",
+        "adultsEgyptian": "60 EGP",
+        "studentsForeign": "110 EGP",
+        "studentsEgyptian": "20 EGP"
+      },
+      "hours": [
+        {
+          "label": "Summer & Winter Hours:",
+          "value": "Daily 09:00 AM – 04:00 PM (last entry: 04:00 PM)"
+        },
+        {
+          "label": "Ramadan Hours:",
+          "value": "Daily 09:00 AM – 03:00 PM (last entry: 03:00 PM)"
+        }
+      ],
+      "bookingUrl": "https://egymonuments.com/details/PrinceMohamedAliPalace",
+      "bookingTitle": "Book Prince Mohamed Aly Palace",
+      "bookingSub": "Official Egypt Monuments booking",
+      "image": "./assets/Pics/prince-mohamed-ali-palace.webp",
+      "lat": "30.0274",
+      "lng": "31.2298",
+      "legacyPage": "Prince Mohamed Aly Palace.html"
+    },
+    {
+      "id": "graeco-roman",
+      "category": "museum",
+      "title": "Graeco-Roman Museum",
+      "shortTitle": "Graeco-Roman Museum",
+      "badge": "Alexandria · Classical",
+      "summary": "Statues, coins, and classical artifacts spanning Egypt’s Ptolemaic and Roman centuries.",
+      "overview": [
+        "The Graeco-Roman Museum of Alexandria is one of the world's finest archaeological institutions, dedicated to preserving the classical heritage of Egypt. Originally opened in the late 19th century and recently renovated, it houses thousands of artifacts spanning from the Ptolemaic period following Alexander the Great until the end of the Roman era."
+      ],
+      "tickets": {
+        "adultsForeign": "400 EGP",
+        "adultsEgyptian": "40 EGP",
+        "studentsForeign": "200 EGP",
+        "studentsEgyptian": "20 EGP"
+      },
+      "hours": [
+        {
+          "label": "Sunday – Thursday (All Seasons):",
+          "value": "09:00 AM – 04:00 PM (last entry: 03:00 PM)"
+        },
+        {
+          "label": "Friday & Saturday (Weekend):",
+          "value": "09:00 AM – 08:00 PM (last entry: 07:00 PM)"
+        }
+      ],
+      "bookingUrl": "https://egymonuments.com/details/GraecoRomanMuseum",
+      "bookingTitle": "Book Graeco-Roman Museum",
+      "bookingSub": "Official Egypt Monuments booking",
+      "image": "./assets/Pics/graeco-roman-museum.webp",
+      "lat": "31.19926",
+      "lng": "29.90687",
+      "legacyPage": "Graeco-Roman Museum.html"
+    }
+  ]
+}
