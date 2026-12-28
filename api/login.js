@@ -11,7 +11,7 @@ const {
     clearFailedAttempts,
     readJsonBody,
     sendJson,
-} = require('./_lib/auth');
+} = require('./_lib/core');
 
 module.exports = async function handler(req, res) {
     if (req.method !== 'POST') {

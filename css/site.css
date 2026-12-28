@@ -1,0 +1,2114 @@
+@charset "UTF-8";
+/* Heritage Hub - Merged Public Stylesheet */
+
+
+/* === design-tokens.css === */
+/* ==========================================================================
+   Heritage Hub Design Tokens
+   Open Editorial Canvas + Authentic iOS 26 Liquid Glass (Navigation & Controls)
+   Supports Night Mode (default) and Warm Limestone Light Mode ([data-theme="light"])
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+
+    /* 1. Grounded Egyptian Stone & Brass Palette */
+    --obsidian-950: #090807;
+    --obsidian-900: #0d0c0b;
+    --obsidian-850: #141210;
+    --obsidian-800: #1c1916;
+    --obsidian-700: #292420;
+
+    --brass-500: #a88c5e;
+    --brass-400: #c7a978;
+    --brass-300: #dec499;
+
+    --ivory-100: #f4efe6;
+    --ivory-200: #dad2c5;
+    --ivory-300: #b2a89a;
+    --ivory-400: #8f8679;
+
+    --white: #ffffff;
+    --error-400: #f09e9e;
+    --error-bg: rgba(168, 52, 52, 0.16);
+    --info-bg: rgba(199, 169, 120, 0.12);
+
+    /* 2. Spacing Scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    --space-24: 6rem;
+
+    /* 3. Radii */
+    --radius-xs: 6px;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 22px;
+    --radius-pill: 999px;
+
+    /* 4. Typography (ui-ux-pro-max heritage pairing: StretchPro + Newsreader + Jost) */
+    --font-display: 'StretchPro', Georgia, serif;
+    --font-serif: 'Newsreader', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    --font-body: 'Jost', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --font-meta: var(--font-body);
+    --font-heading: var(--font-body);
+
+    --text-xs: 0.875rem;    /* 14px minimum for comfortable legibility */
+    --text-sm: 0.9375rem;   /* 15px */
+    --text-base: 1rem;      /* 16px */
+    --text-md: 1.0625rem;   /* 17px */
+    --text-lg: 1.25rem;     /* 20px */
+    --text-xl: 1.5rem;      /* 24px */
+    --text-2xl: 2rem;       /* 32px */
+    --text-section-label: 1.0625rem; /* 17px crisp bronze section headings */
+
+    /* 5. Neutral Optical Liquid Glass (strictly for chrome & controls) */
+    --glass-bg: rgba(24, 22, 20, 0.44);
+    --glass-bg-scrolled: rgba(16, 15, 13, 0.72);
+    --glass-filter: blur(24px) saturate(160%);
+    --glass-border: rgba(255, 250, 242, 0.16);
+    --glass-border-strong: rgba(255, 250, 242, 0.28);
+    --glass-specular: inset 0 1px 0 rgba(255, 252, 246, 0.24);
+    --glass-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.34),
+        var(--glass-specular);
+
+    --glass-active-bg: rgba(255, 250, 242, 0.16);
+    --glass-active-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 2px 10px rgba(0, 0, 0, 0.22);
+
+    /* Image-overlay badges remain dark frosted glass for guaranteed photo contrast */
+    --glass-badge-bg: rgba(12, 11, 10, 0.58);
+    --glass-badge-filter: blur(14px) saturate(150%);
+    --glass-badge-border: rgba(255, 250, 242, 0.22);
+    --glass-badge-text: #f4efe6;
+
+    /* 6. Semantic Tokens (Night Mode) */
+    --color-bg: var(--obsidian-900);
+    --color-bg-alt: var(--obsidian-850);
+    --color-footer-bg: var(--obsidian-950);
+    --color-media-bg: var(--obsidian-850);
+    --color-hairline: rgba(244, 239, 230, 0.13);
+    --color-hairline-strong: rgba(244, 239, 230, 0.26);
+
+    --color-text: var(--ivory-100);
+    --color-text-secondary: var(--ivory-200);
+    --color-text-muted: var(--ivory-300);
+    --color-placeholder: var(--ivory-400);
+
+    --color-accent: var(--brass-400);
+    --color-accent-hover: var(--brass-300);
+    --color-on-light: var(--obsidian-950);
+
+    --color-btn-ghost-bg: rgba(255, 250, 242, 0.1);
+    --color-btn-hover-bg: var(--color-text);
+    --color-btn-hover-text: var(--color-on-light);
+    --color-nav-hover-bg: rgba(255, 250, 242, 0.08);
+
+    --color-overlay-page: rgba(12, 11, 10, 0.86);
+    --color-overlay-cinema: linear-gradient(
+        180deg,
+        rgba(9, 8, 7, 0.34) 0%,
+        rgba(9, 8, 7, 0.52) 55%,
+        rgba(13, 12, 11, 0.94) 100%
+    );
+
+    /* Cinema hero & photo covers stay dark-scrimmed with crisp ivory ink in BOTH modes */
+    --hero-text: #f4efe6;
+    --hero-text-secondary: #dad2c5;
+    --hero-text-muted: #c2b8aa;
+    --hero-accent: #d4b580;
+    --hero-hairline: rgba(255, 250, 242, 0.2);
+
+    --color-error: var(--error-400);
+    --color-error-surface: var(--error-bg);
+    --color-info-surface: var(--info-bg);
+    --color-focus: var(--ivory-100);
+
+    /* Transitions */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 160ms;
+    --duration-base: 240ms;
+    --duration-slow: 600ms;
+
+    /* Layout & Z-Index */
+    --container-max: 1280px;
+    --container-prose: 1120px;
+    --touch-target: 44px;
+
+    --z-video: 0;
+    --z-overlay: 0;
+    --z-content: 1;
+    --z-header: 50;
+    --z-skip: 1000;
+}
+
+/* Warm Egyptian Limestone Light Mode */
+[data-theme="light"] {
+    color-scheme: light;
+
+    --color-bg: #f5f0e7;
+    --color-bg-alt: #ebe3d5;
+    --color-footer-bg: #ebe4d7;
+    --color-media-bg: #e2d9c8;
+    --color-hairline: rgba(27, 23, 19, 0.13);
+    --color-hairline-strong: rgba(27, 23, 19, 0.28);
+
+    --color-text: #1b1713;
+    --color-text-secondary: #383027;
+    --color-text-muted: #5a4f43;
+    --color-placeholder: #6b6054;
+
+    /* Deep antique bronze (AA >= 5.3:1 on #f5f0e7) */
+    --color-accent: #7a5c2e;
+    --color-accent-hover: #5e441e;
+    --color-on-light: #f8f4ec;
+
+    --color-btn-ghost-bg: rgba(27, 23, 19, 0.06);
+    --color-btn-hover-bg: #1b1713;
+    --color-btn-hover-text: #f8f4ec;
+    --color-nav-hover-bg: rgba(27, 23, 19, 0.06);
+
+    /* Authentic Light iOS 26 Frosted Liquid Glass */
+    --glass-bg: rgba(252, 249, 244, 0.68);
+    --glass-bg-scrolled: rgba(250, 246, 239, 0.88);
+    --glass-border: rgba(27, 23, 19, 0.12);
+    --glass-border-strong: rgba(27, 23, 19, 0.22);
+    --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --glass-shadow:
+        0 10px 28px rgba(27, 23, 19, 0.12),
+        var(--glass-specular);
+
+    --glass-active-bg: rgba(27, 23, 19, 0.1);
+    --glass-active-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        0 1px 4px rgba(27, 23, 19, 0.08);
+
+    --color-overlay-page: rgba(245, 240, 231, 0.94);
+    --color-overlay-cinema: linear-gradient(
+        180deg,
+        rgba(12, 10, 8, 0.36) 0%,
+        rgba(12, 10, 8, 0.56) 62%,
+        rgba(12, 10, 8, 0.78) 100%
+    );
+
+    --color-error: #a62626;
+    --color-error-surface: rgba(166, 38, 38, 0.1);
+    --color-info-surface: rgba(122, 92, 46, 0.1);
+    --color-focus: #1b1713;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --glass-bg: #171513;
+        --glass-bg-scrolled: #12100e;
+        --glass-filter: none;
+        --glass-badge-bg: #141210;
+        --glass-badge-filter: none;
+    }
+
+    [data-theme="light"] {
+        --glass-bg: #f3ede2;
+        --glass-bg-scrolled: #ede6d9;
+        --glass-filter: none;
+    }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root {
+        --glass-bg: rgba(18, 16, 14, 0.9);
+        --glass-bg-scrolled: rgba(14, 12, 11, 0.95);
+        --glass-badge-bg: rgba(12, 11, 10, 0.88);
+    }
+
+    [data-theme="light"] {
+        --glass-bg: rgba(248, 243, 235, 0.95);
+        --glass-bg-scrolled: rgba(245, 240, 231, 0.98);
+    }
+}
+
+
+/* === common.css === */
+/* ==========================================================================
+   Heritage Hub - Base Editorial Canvas & Glass Controls
+   ========================================================================== */
+
+@font-face {
+    font-family: 'StretchPro';
+    src: url('../assets/Fonts/StretchPro.otf') format('opentype');
+    font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: clip;
+    background: var(--color-bg);
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.65;
+    color: var(--color-text);
+    background: var(--color-bg);
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Guarantee [hidden] always wins over author display rules (e.g. flex/grid) */
+[hidden] {
+    display: none;
+}
+
+/* Skip Link */
+.skip-link {
+    position: fixed;
+    top: -100%;
+    left: var(--space-4);
+    z-index: var(--z-skip);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-pill);
+    background: var(--color-text);
+    color: var(--color-on-light);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skip-link:focus-visible {
+    top: var(--space-4);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Keyboard Focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+/* Links */
+a {
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+}
+
+a:hover {
+    color: var(--color-accent-hover);
+}
+
+/* Full-bleed Ambient Background Video (used only where cinema belongs) */
+#bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: var(--z-video);
+    pointer-events: none;
+    filter: brightness(62%) contrast(1.04) saturate(0.92);
+}
+
+.page-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    pointer-events: none;
+    background: var(--color-overlay-cinema);
+}
+
+/* Quiet open canvas on non-home pages (video kept subtle without fake orbs) */
+.places-page .page-overlay,
+.about-page .page-overlay,
+.contact-page .page-overlay {
+    background: var(--color-overlay-page);
+}
+
+.museum-page .page-overlay {
+    background: var(--color-bg);
+}
+
+/* Main Layout */
+main {
+    flex: 1 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: var(--z-content);
+}
+
+/* Open Editorial Section Wrapper (no box-soup borders or shadows) */
+.page-section {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: calc(var(--space-24) + var(--space-4)) var(--space-8) var(--space-20);
+}
+
+/* Clear Liquid Glass Buttons (controls only) */
+.hero-btn,
+.place-btn,
+.back-btn,
+button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--touch-target);
+    padding: 0.65rem 1.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-btn-ghost-bg);
+    -webkit-backdrop-filter: var(--glass-badge-filter);
+    backdrop-filter: var(--glass-badge-filter);
+    border: 1px solid var(--glass-border-strong);
+    box-shadow: var(--glass-specular);
+    color: var(--color-text);
+    font-family: var(--font-meta);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color var(--duration-base) var(--ease-out),
+        color var(--duration-base) var(--ease-out),
+        border-color var(--duration-base) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
+}
+
+.hero-btn:hover,
+.place-btn:hover,
+.back-btn:hover,
+button[type="submit"]:hover {
+    background: var(--color-btn-hover-bg);
+    color: var(--color-btn-hover-text);
+    border-color: var(--color-btn-hover-bg);
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.hero-btn:active,
+.place-btn:active,
+.back-btn:active,
+button[type="submit"]:active {
+    transform: translateY(0) scale(0.985);
+}
+
+.hero-btn:disabled,
+button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Primary Action (clean solid ivory glass pill — zero neon glow) */
+.hero-btn-primary,
+button[type="submit"].hero-btn-primary {
+    background: var(--color-text);
+    color: var(--color-on-light);
+    border-color: var(--color-text);
+    font-weight: 600;
+}
+
+.hero-btn-primary:hover,
+button[type="submit"].hero-btn-primary:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--color-on-light);
+}
+
+/* Quiet Editorial Text Link (works on both <a> and <button>) */
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--touch-target);
+    color: var(--color-text-secondary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--color-hairline-strong);
+    text-underline-offset: 6px;
+    padding: 0 2px;
+    transition:
+        color var(--duration-fast) var(--ease-out),
+        text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+.text-link:hover {
+    color: var(--color-accent-hover);
+    text-decoration-color: var(--color-accent-hover);
+}
+
+/* Plain Editorial Kicker (no cheesy rounded pill badge) */
+.hero-label {
+    display: block;
+    font-family: var(--font-meta);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-3);
+}
+
+/* Below-the-fold gentle reveal */
+.scroll-hidden {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity var(--duration-slow) var(--ease-out),
+        transform var(--duration-slow) var(--ease-out);
+}
+
+.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Utility */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Minimal Architectural Footer */
+.site-footer {
+    flex-shrink: 0;
+    position: relative;
+    z-index: var(--z-content);
+    width: 100%;
+    background: var(--color-footer-bg);
+    border-top: 1px solid var(--color-hairline);
+    padding: var(--space-8) var(--space-8);
+}
+
+.footer-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.footer-brand {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    color: var(--color-text);
+    text-transform: uppercase;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+}
+
+.footer-links a {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+.footer-links a:hover {
+    color: var(--color-text);
+}
+
+.site-footer p {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .page-section {
+        padding: calc(var(--space-24) + var(--space-6)) var(--space-6) var(--space-16);
+    }
+
+    .site-footer {
+        padding: var(--space-6);
+    }
+}
+
+@media (max-width: 620px) {
+    .page-section {
+        padding: calc(var(--space-24) + var(--space-10)) var(--space-5) var(--space-12);
+    }
+
+    .site-footer {
+        padding: var(--space-6) var(--space-5);
+        text-align: center;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .scroll-hidden {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* === header.css === */
+/* ==========================================================================
+   Heritage Hub - Compact Floating iOS 26 Liquid Glass Pill Header
+   Strictly hugs its content — authentic Apple floating navigation chrome
+   ========================================================================== */
+
+.site-header {
+    position: fixed;
+    top: var(--space-4);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-header);
+    width: fit-content;
+    max-width: calc(100% - 1.5rem);
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    transition:
+        background-color var(--duration-base) var(--ease-out),
+        border-color var(--duration-base) var(--ease-out),
+        box-shadow var(--duration-base) var(--ease-out);
+}
+
+.site-header.is-scrolled {
+    background: var(--glass-bg-scrolled);
+    border-color: var(--glass-border-strong);
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.48),
+        var(--glass-specular);
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 5px 5px 5px 8px;
+}
+
+.logo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-3) 0 0;
+    border-right: 1px solid var(--color-hairline);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.site-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--glass-border-strong);
+}
+
+.logo-text {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--color-text);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.logo-link:hover .logo-text {
+    color: var(--color-accent-hover);
+}
+
+.top-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.top-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch-target);
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out),
+        box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.top-nav a:hover {
+    color: var(--color-text);
+    background: var(--color-nav-hover-bg);
+    text-decoration: none;
+}
+
+/* Authentic neutral smoked-glass lens for active route (no glowing neon gold) */
+.top-nav a[aria-current="page"] {
+    background: var(--glass-active-bg);
+    color: var(--color-text);
+    font-weight: 600;
+    box-shadow: var(--glass-active-shadow);
+}
+
+.top-nav a[aria-current="page"]:hover {
+    background: var(--glass-active-bg);
+    color: var(--color-text);
+}
+
+/* Liquid Glass Theme Toggle Button (Sun / Moon) */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    margin-left: 2px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--color-hairline);
+    background: var(--color-nav-hover-bg);
+    color: var(--color-text);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
+}
+
+.theme-toggle:hover {
+    background: var(--glass-active-bg);
+    border-color: var(--glass-border-strong);
+    color: var(--color-accent-hover);
+    transform: scale(1.04);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+.theme-toggle svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+/* Show Sun in night mode (click to switch to light), Moon in light mode (click to switch to night) */
+.theme-toggle .icon-moon {
+    display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon-sun {
+    display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon-moon {
+    display: block;
+}
+
+/* Mobile Dock Capsule */
+@media (max-width: 680px) {
+    .site-header {
+        top: var(--space-3);
+        width: calc(100% - 1.25rem);
+        border-radius: var(--radius-xl);
+    }
+
+    .topbar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: var(--space-1) var(--space-2);
+        padding: var(--space-2) var(--space-2) 5px var(--space-3);
+    }
+
+    .logo-link {
+        border-right: none;
+        padding-right: 0;
+        gap: var(--space-2);
+        justify-self: start;
+    }
+
+    .site-logo {
+        width: 28px;
+        height: 28px;
+    }
+
+    .logo-text {
+        font-size: 0.72rem;
+    }
+
+    .theme-toggle {
+        grid-column: 2;
+        grid-row: 1;
+        margin-left: 0;
+    }
+
+    .top-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2px;
+    }
+
+    .top-nav a {
+        padding: 0 var(--space-1);
+        font-size: 0.8125rem;
+        min-height: var(--touch-target);
+    }
+}
+
+
+/* === home.css === */
+/* ==========================================================================
+   Heritage Hub - Home Page
+   Full-bleed cinematic hero + Open Magazine Essay + Featured Plates
+   ========================================================================== */
+
+/* Full-Bleed Cinema Hero (NO wrapper card box!) */
+.hero-section {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--space-24) var(--space-8) var(--space-16);
+}
+
+.hero-inner {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    align-items: end;
+    gap: var(--space-8);
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--hero-hairline);
+}
+
+.hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+}
+
+.hero-meta-line {
+    font-family: var(--font-meta);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--hero-accent);
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 8.8vw, 7.2rem);
+    line-height: 0.94;
+    letter-spacing: 0.04em;
+    color: var(--hero-text);
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.hero-title span {
+    color: var(--hero-accent);
+}
+
+.hero-text {
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: 1.65;
+    color: var(--hero-text-secondary);
+    max-width: 48ch;
+}
+
+.hero-actions .hero-btn-primary {
+    background: var(--hero-text);
+    color: #0d0c0b;
+    border-color: var(--hero-text);
+}
+
+.hero-actions .hero-btn-primary:hover {
+    background: var(--hero-accent);
+    border-color: var(--hero-accent);
+    color: #0d0c0b;
+}
+
+.hero-actions .text-link {
+    color: var(--hero-text-secondary);
+    text-decoration-color: var(--hero-hairline);
+}
+
+.hero-actions .text-link:hover {
+    color: var(--hero-accent);
+    text-decoration-color: var(--hero-accent);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+    margin-top: var(--space-2);
+}
+
+.hero-aside {
+    justify-self: end;
+    text-align: right;
+    color: var(--hero-text-muted);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+}
+
+.hero-aside strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+    color: var(--hero-text);
+    font-weight: 400;
+    margin-bottom: var(--space-1);
+}
+
+/* Open Editorial Band — Solid Obsidian Canvas (zero floating box!) */
+.editorial-band {
+    width: 100%;
+    background: var(--color-bg);
+    position: relative;
+    border-top: 1px solid var(--color-hairline);
+}
+
+/* Curated 3-Museum Photo Strip (real photography front & center) */
+.featured-strip {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--space-20) var(--space-8);
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+.strip-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-bottom: var(--space-10);
+}
+
+.strip-head h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    line-height: 1.15;
+}
+
+.strip-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.strip-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: inherit;
+}
+
+.strip-media {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-media-bg);
+    aspect-ratio: 4 / 3;
+}
+
+.strip-item--lead .strip-media {
+    aspect-ratio: 16 / 10;
+}
+
+.strip-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.strip-item:hover .strip-media img {
+    transform: scale(1.04);
+}
+
+.strip-index {
+    position: absolute;
+    bottom: var(--space-3);
+    left: var(--space-3);
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: var(--glass-badge-bg);
+    -webkit-backdrop-filter: var(--glass-badge-filter);
+    backdrop-filter: var(--glass-badge-filter);
+    border: 1px solid var(--glass-badge-border);
+    color: var(--glass-badge-text);
+    font-family: var(--font-meta);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.strip-item h3 {
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    font-weight: 400;
+    color: var(--color-text);
+    line-height: 1.3;
+    transition: color var(--duration-fast) var(--ease-out);
+}
+
+.strip-item:hover h3 {
+    color: var(--color-accent-hover);
+}
+
+.strip-item p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.55;
+}
+
+/* Open Asymmetric Magazine Essay */
+.civilization-section {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--space-20) var(--space-8) var(--space-24);
+}
+
+.civilization-container {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--space-16);
+    align-items: start;
+}
+
+.essay-header {
+    position: sticky;
+    top: calc(var(--space-24) + var(--space-4));
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    font-weight: 400;
+    color: var(--color-text);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    margin-bottom: var(--space-4);
+}
+
+.section-subtitle {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-8);
+    max-width: 34ch;
+}
+
+.essay-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-hairline);
+}
+
+.essay-facts dt {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--color-text);
+    line-height: 1.1;
+}
+
+.essay-facts dd {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-top: var(--space-1);
+}
+
+.story-block p {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: var(--color-text-secondary);
+    max-width: 60ch;
+    margin-bottom: var(--space-6);
+}
+
+.story-block p:last-child {
+    margin-bottom: 0;
+}
+
+/* Classic editorial drop-cap */
+.story-block p:first-child::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 3.1rem;
+    line-height: 0.88;
+    padding-right: 0.6rem;
+    padding-top: 0.15rem;
+    color: var(--color-accent);
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+    .hero-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-aside {
+        justify-self: start;
+        text-align: left;
+        padding-top: var(--space-4);
+        border-top: 1px solid var(--color-hairline);
+        width: 100%;
+    }
+
+    .strip-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .strip-item--lead {
+        grid-column: 1 / -1;
+    }
+
+    .civilization-container {
+        grid-template-columns: 1fr;
+        gap: var(--space-10);
+    }
+
+    .essay-header {
+        position: static;
+    }
+}
+
+@media (max-width: 620px) {
+    .hero-section {
+        min-height: 92svh;
+        padding: var(--space-24) var(--space-5) var(--space-12);
+    }
+
+    .featured-strip,
+    .civilization-section {
+        padding: var(--space-12) var(--space-5);
+    }
+
+    .strip-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+    }
+
+    .strip-item--lead .strip-media {
+        aspect-ratio: 4 / 3;
+    }
+
+    .hero-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+    }
+
+    .hero-actions .hero-btn {
+        width: 100%;
+    }
+
+    .story-block p {
+        font-size: 1.05rem;
+    }
+}
+
+
+/* === places.css === */
+/* ==========================================================================
+   Heritage Hub - Places Directory
+   Open 3-Column Exhibition Gallery (no outer wrapper box, no card borders)
+   ========================================================================== */
+
+.places-header {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: end;
+    gap: var(--space-8);
+    padding-bottom: var(--space-8);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+.places-filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-10);
+}
+
+.places-filter-bar[hidden] {
+    display: none;
+}
+
+.places-filter-bar .filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-hairline-strong);
+    background: var(--color-btn-ghost-bg);
+    -webkit-backdrop-filter: var(--glass-badge-filter);
+    backdrop-filter: var(--glass-badge-filter);
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out);
+}
+
+.places-filter-bar .filter-pill:hover {
+    color: var(--color-text);
+    border-color: var(--color-text);
+}
+
+.places-filter-bar .filter-pill[aria-pressed="true"] {
+    background: var(--color-btn-hover-bg);
+    border-color: var(--color-btn-hover-bg);
+    color: var(--color-btn-hover-text);
+    font-weight: 600;
+}
+
+.places-filter-bar .filter-count {
+    font-size: 0.78rem;
+    opacity: 0.72;
+    font-variant-numeric: tabular-nums;
+}
+
+.places-empty {
+    grid-column: 1 / -1;
+    padding: var(--space-12) 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+}
+
+.places-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 5vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: 0.03em;
+    color: var(--color-text);
+    text-transform: uppercase;
+}
+
+.places-header p {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    max-width: 44ch;
+    justify-self: end;
+}
+
+/* Balanced 3×4 gallery grid for 12 museums */
+.places-featured {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-10) var(--space-6);
+}
+
+.featured-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: transparent;
+    border: none;
+    position: relative;
+}
+
+.card-media {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-media-bg);
+    aspect-ratio: 4 / 3;
+    margin-bottom: var(--space-4);
+}
+
+.featured-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.featured-card:hover .featured-card-image {
+    transform: scale(1.045);
+}
+
+/* Restraint iOS 26 Liquid Glass corner label directly over photo */
+.card-category {
+    position: absolute;
+    bottom: var(--space-3);
+    left: var(--space-3);
+    z-index: 1;
+    padding: 0.24rem 0.72rem;
+    border-radius: var(--radius-pill);
+    background: var(--glass-badge-bg);
+    -webkit-backdrop-filter: var(--glass-badge-filter);
+    backdrop-filter: var(--glass-badge-filter);
+    border: 1px solid var(--glass-badge-border);
+    font-family: var(--font-meta);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--glass-badge-text);
+    white-space: nowrap;
+}
+
+.featured-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: var(--space-2);
+    flex: 1;
+}
+
+.featured-copy h2 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.28;
+    color: var(--color-text);
+    margin: 0;
+}
+
+.featured-copy p {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-3);
+}
+
+.featured-copy .place-btn {
+    margin-top: auto;
+    padding: 0.5rem 1.25rem;
+    min-height: 44px;
+    font-size: var(--text-xs);
+    background: transparent;
+    border-color: var(--color-hairline-strong);
+    color: var(--color-text);
+}
+
+.featured-copy .place-btn:hover {
+    background: var(--color-btn-hover-bg);
+    color: var(--color-btn-hover-text);
+    border-color: var(--color-btn-hover-bg);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .places-featured {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-8) var(--space-5);
+    }
+
+    .places-header {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+
+    .places-header p {
+        justify-self: start;
+    }
+}
+
+@media (max-width: 620px) {
+    .places-featured {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+    }
+
+    .places-header {
+        margin-bottom: var(--space-8);
+        padding-bottom: var(--space-6);
+    }
+}
+
+
+/* === museum.css === */
+/* ==========================================================================
+   Heritage Hub - Museum Detail Page
+   Open full-bleed photographic banner + Asymmetric 2-column magazine layout
+   Single Liquid Glass sticky quick-facts & booking sidebar
+   ========================================================================== */
+
+.museum-page .page-section {
+    max-width: var(--container-max);
+    padding-top: calc(var(--space-24) + var(--space-2));
+}
+
+.museum-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-6);
+}
+
+.back-btn {
+    padding: 0.45rem 1.15rem;
+    font-size: var(--text-xs);
+}
+
+/* Full-bleed Museum Plate Hero */
+.museum-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    min-height: 260px;
+    max-height: 460px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--color-media-bg);
+    background-size: cover;
+    background-position: center;
+    margin-bottom: var(--space-10);
+}
+
+.museum-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(9, 8, 7, 0.08) 0%,
+        rgba(9, 8, 7, 0.42) 60%,
+        rgba(13, 12, 11, 0.88) 100%
+    );
+}
+
+.museum-title-wrap {
+    position: absolute;
+    bottom: var(--space-8);
+    left: var(--space-8);
+    right: var(--space-8);
+    z-index: 1;
+}
+
+.museum-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4.2vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: 0.03em;
+    color: var(--hero-text);
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* Open Asymmetric Two-Column Body */
+.museum-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 0.75fr;
+    gap: var(--space-12);
+    align-items: start;
+}
+
+.museum-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+}
+
+.museum-block {
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+.museum-block:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.museum-block h2 {
+    font-family: var(--font-meta);
+    font-size: var(--text-section-label);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-4);
+}
+
+.museum-block p {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    line-height: 1.82;
+    color: var(--color-text-secondary);
+    max-width: 62ch;
+    margin-bottom: var(--space-4);
+}
+
+.museum-block p:last-child {
+    margin-bottom: 0;
+}
+
+.museum-block ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.museum-block li {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--color-accent);
+}
+
+.museum-block li strong {
+    color: var(--color-text);
+}
+
+/* Clean Architectural Ticket Table (hairlines, no heavy box) */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ticket-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ticket-table caption {
+    caption-side: top;
+    text-align: left;
+    font-family: var(--font-meta);
+    font-size: var(--text-section-label);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-3);
+}
+
+.ticket-table th,
+.ticket-table td {
+    padding: var(--space-4) var(--space-3);
+    text-align: left;
+    border-bottom: 1px solid var(--color-hairline);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+}
+
+.ticket-table th:not(:first-child),
+.ticket-table td:not(:first-child) {
+    text-align: right;
+}
+
+.ticket-table thead th {
+    font-family: var(--font-meta);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    border-bottom-color: var(--color-hairline-strong);
+}
+
+.ticket-table tbody th {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.ticket-table tbody td {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+}
+
+/* Map */
+.location-card iframe {
+    width: 100%;
+    height: 320px;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    background: var(--color-media-bg);
+    margin-bottom: var(--space-4);
+}
+
+/* Single Sticky Liquid Glass Quick-Action Card (right rail) */
+.museum-sidebar {
+    position: sticky;
+    top: calc(var(--space-24) + var(--space-2));
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.sidebar-label {
+    font-family: var(--font-meta);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.sidebar-facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+.sidebar-fact {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+}
+
+.sidebar-fact dt {
+    color: var(--color-text-muted);
+}
+
+.sidebar-fact dd {
+    color: var(--color-text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.booking-cta {
+    width: 100%;
+}
+
+.booking-note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+    .museum-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+    }
+
+    .museum-sidebar {
+        position: static;
+        order: -1;
+    }
+
+    .museum-cover {
+        aspect-ratio: 16 / 9;
+    }
+
+    .museum-title-wrap {
+        bottom: var(--space-5);
+        left: var(--space-5);
+        right: var(--space-5);
+    }
+}
+
+@media (max-width: 680px) {
+    .museum-page .page-section {
+        padding-top: calc(var(--space-24) + var(--space-10));
+    }
+}
+
+@media (max-width: 620px) {
+    .museum-cover {
+        aspect-ratio: 4 / 3;
+        margin-bottom: var(--space-6);
+    }
+
+    .museum-block p {
+        font-size: 1.05rem;
+    }
+
+    .ticket-table th,
+    .ticket-table td {
+        padding: var(--space-3) var(--space-2);
+        font-size: var(--text-sm);
+    }
+
+    .location-card iframe {
+        height: 260px;
+    }
+
+    .location-card .text-link {
+        width: auto;
+    }
+}
+
+
+/* === about.css === */
+/* ==========================================================================
+   Heritage Hub - About Page (Open Editorial Manifesto & Colophon)
+   ========================================================================== */
+
+.about-header {
+    padding-bottom: var(--space-10);
+    margin-bottom: var(--space-12);
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+.about-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5.4vw, 4.4rem);
+    line-height: 1.02;
+    letter-spacing: 0.03em;
+    color: var(--color-text);
+    text-transform: uppercase;
+}
+
+.about-us {
+    color: var(--color-accent);
+}
+
+.about-row {
+    display: grid;
+    grid-template-columns: 0.65fr 1.35fr;
+    gap: var(--space-8);
+    padding: var(--space-10) 0;
+    border-bottom: 1px solid var(--color-hairline);
+    align-items: start;
+}
+
+.about-row:last-child {
+    border-bottom: none;
+}
+
+.about-row h2 {
+    font-family: var(--font-meta);
+    font-size: var(--text-section-label);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    padding-top: 0.35rem;
+}
+
+.about-row > p {
+    font-family: var(--font-serif);
+    font-size: clamp(1.18rem, 2vw, 1.48rem);
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    max-width: 52ch;
+}
+
+.about-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.about-features li {
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+.about-features li:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.about-features strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.28rem;
+    font-weight: 400;
+    color: var(--color-text);
+    margin-bottom: var(--space-1);
+}
+
+.about-features span {
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    line-height: 1.65;
+}
+
+/* Museum Colophon Credits Ledger */
+.credits-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.credit-row {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--color-hairline);
+    align-items: baseline;
+}
+
+.credit-row:first-child {
+    padding-top: 0;
+}
+
+.credit-row:last-child {
+    border-bottom: none;
+}
+
+.credit-row strong {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--color-text);
+}
+
+.credit-row span {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+    .about-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+        padding: var(--space-8) 0;
+    }
+
+    .credit-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-1);
+    }
+}
+
+
+/* === contact.css === */
+/* ==========================================================================
+   Heritage Hub - Contact Page (Open Architectural Split, Zero Nested Boxes)
+   ========================================================================== */
+
+.contact-header {
+    padding-bottom: var(--space-10);
+    margin-bottom: var(--space-12);
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+.contact-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5.4vw, 4.2rem);
+    line-height: 1.02;
+    letter-spacing: 0.03em;
+    color: var(--color-text);
+    text-transform: uppercase;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: var(--space-16);
+    align-items: start;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.contact-info h2,
+.contact-form h2 {
+    font-family: var(--font-meta);
+    font-size: var(--text-section-label);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin: 0;
+}
+
+.contact-form h2 {
+    margin-bottom: var(--space-6);
+}
+
+.contact-info p {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    max-width: 36ch;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 46px;
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-pill);
+    background: var(--color-btn-ghost-bg);
+    -webkit-backdrop-filter: var(--glass-badge-filter);
+    backdrop-filter: var(--glass-badge-filter);
+    border: 1px solid var(--glass-border-strong);
+    box-shadow: var(--glass-specular);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+        background-color var(--duration-base) var(--ease-out),
+        color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
+}
+
+.social-links a svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.social-links a:hover {
+    background: var(--color-btn-hover-bg);
+    border-color: var(--color-btn-hover-bg);
+    color: var(--color-btn-hover-text);
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+/* Open Editorial Underline Inputs (zero clunky box soup, stable focus) */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+    margin-bottom: var(--space-6);
+}
+
+.form-row.full {
+    grid-template-columns: 1fr;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.form-group label {
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: var(--space-3) 0;
+    border: none;
+    border-bottom: 1px solid var(--color-hairline-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 112px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--color-placeholder);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-bottom-color: var(--color-accent-hover);
+    outline-offset: 6px;
+}
+
+.form-group [aria-invalid="true"] {
+    border-bottom-color: var(--color-error);
+}
+
+.field-error {
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    color: var(--color-error);
+    min-height: 1.1em;
+}
+
+.form-status {
+    margin-top: var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+}
+
+.form-status[hidden] {
+    display: none;
+}
+
+.form-status.is-error {
+    background: var(--color-error-surface);
+    border: 1px solid var(--color-error);
+    color: var(--color-text);
+}
+
+.form-status.is-info {
+    background: var(--color-info-surface);
+    border: 1px solid var(--color-accent);
+    color: var(--color-text);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: var(--space-10);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+        margin-bottom: var(--space-4);
+    }
+}
+
+@media (max-width: 480px) {
+    .social-links a {
+        flex: 1 1 auto;
+    }
+
+    .contact-form button[type="submit"] {
+        width: 100%;
+    }
+}

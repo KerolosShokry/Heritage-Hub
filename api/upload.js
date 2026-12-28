@@ -1,6 +1,13 @@
-const { verifySession, checkCsrf, readJsonBody, sendJson } = require('./_lib/auth');
-const { uploadImageToRepo } = require('./_lib/github');
-const { MAX_UPLOAD_BYTES, detectImageType, sanitizeUploadSlug } = require('./_lib/validate');
+const {
+    verifySession,
+    checkCsrf,
+    readJsonBody,
+    sendJson,
+    uploadImageToRepo,
+    MAX_UPLOAD_BYTES,
+    detectImageType,
+    sanitizeUploadSlug,
+} = require('./_lib/core');
 
 module.exports = async function handler(req, res) {
     if (req.method !== 'POST') {

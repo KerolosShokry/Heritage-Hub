@@ -1,4 +1,8 @@
-const { clearSessionCookie, checkCsrf, sendJson } = require('./_lib/auth');
+const {
+    clearSessionCookie,
+    checkCsrf,
+    sendJson,
+} = require('./_lib/core');
 
 module.exports = async function handler(req, res) {
     if (req.method !== 'POST') {

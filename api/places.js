@@ -1,6 +1,13 @@
-const { verifySession, checkCsrf, readJsonBody, sendJson } = require('./_lib/auth');
-const { readPlacesData, writePlacesData } = require('./_lib/github');
-const { validateCategory, validatePlace } = require('./_lib/validate');
+const {
+    verifySession,
+    checkCsrf,
+    readJsonBody,
+    sendJson,
+    readPlacesData,
+    writePlacesData,
+    validateCategory,
+    validatePlace,
+} = require('./_lib/core');
 
 module.exports = async function handler(req, res) {
     const session = verifySession(req);
